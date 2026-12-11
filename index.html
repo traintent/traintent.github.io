@@ -25,6 +25,7 @@
         commitment and lane changes</p>
       <p class="kicker">Case study · preliminary analysis · nine drone datasets</p>
       <div class="publication-links">
+        <a class="button is-normal is-rounded is-dark" href="#mechanism">Mechanism</a>
         <a class="button is-normal is-rounded is-dark" href="#findings">Findings</a>
         <a class="button is-normal is-rounded is-dark" href="#exchanges">Exchanges</a>
         <a class="button is-normal is-rounded is-dark" href="#replays">Replays</a>
@@ -62,6 +63,113 @@
             <em>cue</em> is a noticeable speed change within two seconds.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mechanism">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">How intent and belief are exchanged</h2>
+    <p class="section-lede">Each road user holds an intent, the order it means to pass in, and a belief about what
+      the other intends. Neither can be seen. Motion carries both: every change of speed or path moves the road user
+      and tells the other what it means to do. An encounter is settled when both expect the same order.</p>
+
+    <figure class="model-figure">
+      <svg viewBox="0 0 960 440" role="img" aria-labelledby="mech-title mech-desc">
+        <title id="mech-title">One exchange of intent and belief, step by step</title>
+        <desc id="mech-desc">The car B slows; the pedestrian A revises its belief and sets off 0.8 s later; both then
+          expect A to go first, and A passes before B. Beside each step, what the data show across all encounters.</desc>
+        <defs>
+          <marker id="ah-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#D6C01E"/></marker>
+          <marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#56B4E9"/></marker>
+          <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#9aa6b2"/></marker>
+        </defs>
+        <g class="mech">
+          <!-- actors -->
+          <circle cx="190" cy="36" r="20" fill="#0072B2"/><text x="190" y="42" class="node">B</text>
+          <circle cx="540" cy="36" r="20" fill="#D55E00"/><text x="540" y="42" class="node">A</text>
+          <text x="190" y="78" class="actor">the car</text>
+          <text x="540" y="78" class="actor">the pedestrian</text>
+          <line x1="190" y1="90" x2="190" y2="425" class="life"/>
+          <line x1="540" y1="90" x2="540" y2="425" class="life"/>
+          <line x1="34" y1="104" x2="34" y2="418" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
+          <text x="26" y="262" class="axis" transform="rotate(-90 26 262)">time</text>
+          <!-- 0: before -->
+          <rect x="75" y="100" width="230" height="36" rx="8" class="state"/>
+          <text x="190" y="123" class="st">intends: let A go first</text>
+          <rect x="425" y="100" width="230" height="36" rx="8" class="state"/>
+          <text x="540" y="123" class="st">expects: the car goes first</text>
+          <!-- 1: signal -->
+          <text x="365" y="163" class="step">① B slows</text>
+          <line x1="192" y1="172" x2="532" y2="172" stroke="#D6C01E" stroke-width="3.5" marker-end="url(#ah-y)"/>
+          <text x="365" y="192" class="sub">an offer, visible only as motion</text>
+          <!-- 2: read -->
+          <rect x="420" y="210" width="240" height="36" rx="8" class="state upd"/>
+          <text x="540" y="233" class="st">② revises: the car lets me go</text>
+          <!-- 3: reply -->
+          <text x="365" y="281" class="step">③ A sets off, 0.8 s later</text>
+          <line x1="538" y1="290" x2="198" y2="290" stroke="#56B4E9" stroke-width="3.5" marker-end="url(#ah-b)"/>
+          <text x="365" y="310" class="sub">the reply: the complementary move</text>
+          <!-- 4: commit -->
+          <rect x="75" y="328" width="585" height="36" rx="8" class="state agree"/>
+          <text x="367" y="351" class="st">④ both expect A first; B stands until A has crossed</text>
+          <!-- 5: passage -->
+          <path d="M540,388 l7,7 l-7,7 l-7,-7 z" fill="#ffffff" stroke="#1f2a36" stroke-width="1.5"/>
+          <path d="M190,404 l7,7 l-7,7 l-7,-7 z" fill="#ffffff" stroke="#1f2a36" stroke-width="1.5"/>
+          <text x="365" y="408" class="step">⑤ A passes; B follows 2.5 s later</text>
+          <!-- evidence column -->
+          <text x="690" y="40" class="nh">What the data show</text>
+          <line x1="690" y1="52" x2="950" y2="52" stroke="#d5dce3"/>
+          <text x="690" y="118" class="note"><tspan x="690">Before: each plans on its own</tspan><tspan x="690" dy="16">expectation of the order.</tspan></text>
+          <text x="690" y="160" class="note"><tspan x="690">① A cue is a noticeable speed change,</tspan><tspan x="690" dy="16">sent before the first passage while</tspan><tspan x="690" dy="16">the partner is in view.</tspan></text>
+          <text x="690" y="222" class="note"><tspan x="690">② Beliefs move: the order expected at</tspan><tspan x="690" dy="16">the start is reversed in 32 % of</tspan><tspan x="690" dy="16">encounters, twice or more in 8 %.</tspan></text>
+          <text x="690" y="278" class="note"><tspan x="690">③ Pedestrians and cyclists answer a</tspan><tspan x="690" dy="16">slow-down beyond chance (+5.9 points);</tspan><tspan x="690" dy="16">vehicles do not (+0.3).</tspan></text>
+          <text x="690" y="342" class="note"><tspan x="690">④ Both yielding at once: 7.2 % of real</tspan><tspan x="690" dy="16">pairs against 11.0 % by chance.</tspan></text>
+          <text x="690" y="398" class="note"><tspan x="690">Chance: pseudo-pairs, the same roles</tspan><tspan x="690" dy="16">from recordings that cannot interact.</tspan></text>
+        </g>
+      </svg>
+    </figure>
+    <p class="caption has-text-centered">The exchange in the replay at the top, step by step; beside it, the rates
+      across all urban encounters.</p>
+
+    <h3 class="title is-5 mech-h">Four messages</h3>
+    <div class="table-container">
+      <table class="table is-fullwidth msg-table">
+        <thead><tr><th>Message</th><th>Motion</th><th>Says</th><th>Answered?</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mk mk-offer"></span>Offer</td><td>slows, or stops short of the conflict</td>
+            <td>you go first</td><td>By pedestrians and cyclists, beyond chance (+5.9 points); not by vehicles
+            (+0.3).</td></tr>
+          <tr><td><span class="mk mk-claim"></span>Claim</td><td>moves off or speeds up</td><td>I go first</td>
+            <td>Moving off settles standoffs: the first to move goes first in 49 of 59. Speeding up on approach
+            makes the other yield <em>less</em> often than chance (−3.3 points).</td></tr>
+          <tr><td><span class="mk mk-drift"></span>Announcement</td><td>drifts sideways into a lane</td>
+            <td>I am coming in</td><td>Not during the drift: the target-lane follower slows no more often than
+            chance (4.0 % against 4.0 %). It adapts once the lane changer is in front.</td></tr>
+          <tr><td><span class="mk mk-press"></span>Pressure</td><td>holds a very short headway</td>
+            <td>let me past</td><td>No rate measured. In one highway case below, the leader moves aside.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="title is-5 mech-h">Why this counts as an exchange</h3>
+    <div class="content mech-points">
+      <p><strong>Messages are read.</strong> A reply follows a cue more often than in pseudo-pairs, where the same
+        roles could not see each other.</p>
+      <p><strong>Beliefs are revised.</strong> Who is expected to pass first changes during the approach, often
+        more than once.</p>
+      <p><strong>Roles are complementary.</strong> Once the order is agreed, one party yields and the other goes;
+        both yielding at once is rarer than chance, and when squeezing past it is a third as common
+        (12.8 % against 36.2 %).</p>
+      <p><strong>Not every coincidence is a reply.</strong> Both parties moving off at once exceeds chance by
+        4.4 points, as much as a reply to a yield: some joint moves answer a third party, a signal or another road
+        user. One encounter proves nothing; the rates do.</p>
+      <p class="mech-plan">For a planner: its own motion is read as a message, and the other's motion is evidence
+        to update on. A slow-down is an offer pedestrians and cyclists take; speeding up is not a claim others
+        concede. Where the exchange breaks down, see <a href="#strong">strong interactions</a>.</p>
     </div>
   </div>
 </section>
@@ -193,7 +301,8 @@
       offers the way, speeding up or moving off takes it. Solid arrows were answered by the partner's opposite cue
       within 0.3–3 s; dashed ones were not. Below, the same messages run along each road user's speed; on the right,
       the whole exchange as one graph. A single encounter cannot prove communication: the pseudo-pair tests above give
-      the rates. Select a strip to open it at full size.</p>
+      the rates. The strong interactions are drawn the same way in their section. Select a strip to open it at
+      full size.</p>
 
     <div class="storyboard">
       <h3 class="title is-5">Offer and acceptance</h3>
@@ -329,7 +438,7 @@
       <div class="stat"><span class="stat-value">407</span><span class="stat-label">of 7,537 lane changes into a
         gap under 0.4 s</span></div>
       <div class="stat"><span class="stat-value">1.3 %</span><span class="stat-label">of highD vehicles spend at
-        least 3 s under 0.4 s headway faster than 79 km/h</span></div>
+        least 3 s under 0.4 s headway behind one leader, faster than 79 km/h</span></div>
     </div>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
@@ -363,10 +472,54 @@
     <div class="replay-stack">
       <div class="replay-card">
         <img class="replay wide" src="static/media/tailgating.webp" loading="lazy" width="960" height="320"
-             alt="Replay on a motorway: a car follows another very closely">
-        <h4>Tailgating</h4>
-        <p>highD. 11.6 s at 88 km/h with a median headway of 0.27 s, about 6 m.</p>
+             alt="Replay on a motorway: a car follows another very closely until the leader moves to the right lane">
+        <h4>Tailgating, and a lane given up</h4>
+        <p>highD. For 8 s at about 110 km/h, A holds about 0.2 s (5–6 m) behind B in the fast lane. B then moves
+          one lane to the right, and A speeds up.</p>
       </div>
+    </div>
+  </div>
+
+  <div class="container exchanges strong-boards">
+    <h3 class="title is-4 group-title">The same five, frame by frame</h3>
+    <p class="section-lede">In each, the exchange is missing, forced or one-sided.</p>
+    <div class="storyboard">
+      <h3 class="title is-5">No exchange</h3>
+      <a href="static/figures/storyboard-near-miss-ped.png"><img src="static/figures/storyboard-near-miss-ped.png" loading="lazy" width="2112" height="619"
+           alt="Storyboard: a pedestrian and a car approach without changing speed; the car crosses 0.2 s behind the pedestrian"></a>
+      <p class="caption">uniD. Neither road user changes speed, so no message is sent and none is answered. The car
+        crosses 0.2 s behind the pedestrian: the order is left to arrival.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">A claim, enforced</h3>
+      <a href="static/figures/storyboard-forced-stop.png"><img src="static/figures/storyboard-forced-stop.png" loading="lazy" width="2112" height="619"
+           alt="Storyboard: a car speeds up towards a crossing, the pedestrian stops, the car speeds up again and passes first"></a>
+      <p class="caption">inD. The car slows without reply, then speeds up towards the crossing. 0.6 s later the
+        pedestrian slows and stops; 2.4 s after that the car speeds up again and passes first. The stop is a reply,
+        but to a claim, not an offer; the pedestrian crosses 0.6 s behind the car.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">Cut off</h3>
+      <a href="static/figures/storyboard-cyclist-squeezed.png"><img src="static/figures/storyboard-cyclist-squeezed.png" loading="lazy" width="2112" height="619"
+           alt="Storyboard: a car moves off, the cyclist slows 0.7 s later and crosses behind it"></a>
+      <p class="caption">hetroD. The car moves off; 0.7 s later the cyclist slows and crosses 0.8 s behind it. A
+        claim answered by giving way, with no offer before it.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">Announced, not asked</h3>
+      <a href="static/figures/storyboard-hard-cut-in.png"><img src="static/figures/storyboard-hard-cut-in.png" loading="lazy" width="2112" height="540"
+           alt="Storyboard: a truck drifts in front of a faster car, which brakes and is left 0.36 s behind"></a>
+      <p class="caption">exiD. The truck drifts across for 2.7 s. 0.6 s into the drift the car behind brakes, from
+        29 to 20 m/s, and is left 0.36 s behind. The drift informs rather than asks: across all lane changes,
+        slowing during the drift is no more common than chance.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">Pressure, and a lane given up</h3>
+      <a href="static/figures/storyboard-tailgating.png"><img src="static/figures/storyboard-tailgating.png" loading="lazy" width="2112" height="600"
+           alt="Storyboard: a car follows 0.2 s behind another; the leader drifts to the right lane and the follower speeds up"></a>
+      <p class="caption">highD. For 8 s at about 110 km/h, A holds about 0.2 s behind B. B drifts into the right
+        lane; A speeds up 1.6 s after the drift begins, before B has crossed the lane line. Whether the pressure
+        caused the move, motion alone cannot tell.</p>
     </div>
   </div>
 </section>
