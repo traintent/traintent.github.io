@@ -47,3 +47,7 @@ img.replay { display: block; width: 100%; height: auto; border-radius: 10px; bac
 
 .publication-title, .title { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important; }
 .data-table th.num { text-align: right !important; }
+.exchanges { max-width: 1280px !important; }
+.storyboard { margin-top: 2rem; }
+.storyboard h3 { margin-bottom: 0.6rem !important; }
+.storyboard img { display: block; width: 100%; height: auto; border-radius: 10px; background: #111820; }

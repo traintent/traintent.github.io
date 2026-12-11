@@ -26,6 +26,7 @@
       <p class="kicker">Case study · preliminary analysis · nine drone datasets</p>
       <div class="publication-links">
         <a class="button is-normal is-rounded is-dark" href="#findings">Findings</a>
+        <a class="button is-normal is-rounded is-dark" href="#exchanges">Exchanges</a>
         <a class="button is-normal is-rounded is-dark" href="#replays">Replays</a>
         <a class="button is-normal is-rounded is-dark" href="#strong">Strong interactions</a>
         <a class="button is-normal is-rounded is-dark" href="#limits">Limits</a>
@@ -37,10 +38,10 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <img class="replay" src="static/media/squeeze-past.webp" width="640" height="480"
-           alt="Replay: two cars meet on a narrow street; one slows and the other passes first">
-      <p class="caption">A narrow street in a Flemish school zone. B slows; half a second later A speeds up, and the
-        two pass each other below 15 km/h. No word is exchanged, yet the order is settled.</p>
+      <img class="replay" src="static/media/front.webp" width="640" height="480"
+           alt="Replay at a German intersection: a car slows and a waiting pedestrian steps out and crosses">
+      <p class="caption">A German intersection. The car B slows; 0.8 s later the waiting pedestrian A steps out
+        and crosses while the car stands. No word is exchanged, yet the order is settled.</p>
     </div>
   </div>
 </section>
@@ -184,22 +185,66 @@
   </div>
 </section>
 
+<section class="section" id="exchanges">
+  <div class="container is-max-desktop exchanges">
+    <h2 class="title is-3 has-text-centered">Exchanges, frame by frame</h2>
+    <p class="section-lede">Each strip freezes one encounter at five numbered moments and draws its exchange as a
+      graph. Nodes are road users, coloured by class. An arrow is a speed cue sent to the conflict partner: slowing
+      offers the way, speeding up or moving off takes it. Solid arrows were answered by the partner's opposite cue
+      within 0.3–3 s; dashed ones were not. Below, the same messages run along each road user's speed; on the right,
+      the whole exchange as one graph. A single encounter cannot prove communication: the pseudo-pair tests above give
+      the rates. Select a strip to open it at full size.</p>
+
+    <div class="storyboard">
+      <h3 class="title is-5">Offer and acceptance</h3>
+      <a href="static/figures/storyboard-front.png"><img src="static/figures/storyboard-front.png" loading="lazy" width="2112" height="619"
+           alt="Storyboard: the car slows, the waiting pedestrian sets off 0.8 s later, crosses, and the car moves on"></a>
+      <p class="caption">inD, the replay at the top. The car slows 5.2 s before the pedestrian crosses; 0.8 s later the
+        pedestrian, waiting at the kerb, sets off. One offer, one acceptance; the car stands until the crossing is
+        clear.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">Contest</h3>
+      <a href="static/figures/storyboard-roundabout-flips.png"><img src="static/figures/storyboard-roundabout-flips.png" loading="lazy" width="2112" height="619"
+           alt="Storyboard: a car and a truck at a roundabout both move off; no cue is answered and the truck goes first"></a>
+      <p class="caption">rounD. Four messages, none answered. The car slows, then speeds up; the standing truck
+        moves off 1.6 s after it; the car eases off just before the truck passes. The order is settled by who keeps
+        going, not by a reply.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">Deadlock, broken</h3>
+      <a href="static/figures/storyboard-standoff.png"><img src="static/figures/storyboard-standoff.png" loading="lazy" width="2112" height="619"
+           alt="Storyboard: two cars slow and stop near the conflict point; one moves off and passes, the other follows"></a>
+      <p class="caption">varieD. Both cars slow and stop near the conflict point. 1.5 s after B slows, A moves off
+        and passes; B follows 2.0 s later.</p>
+    </div>
+    <div class="storyboard">
+      <h3 class="title is-5">A cut-in, passed back</h3>
+      <a href="static/figures/storyboard-cut-in-wave.png"><img src="static/figures/storyboard-cut-in-wave.png" loading="lazy" width="2112" height="721"
+           alt="Storyboard: a car drifts into a congested lane; four followers slow one after another"></a>
+      <p class="caption">AD4CHE, stop-and-go traffic. A drifts into a 0.49 s gap; B slows only after A is in, 2.5 s
+        after the drift began. Each follower then slows 0.8, 1.2 and 1.5 s after the car ahead: the message travels
+        back as braking, not as a request.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="replays">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Replays</h2>
     <p class="section-lede">Recorded trajectories at real speed, each cropped to one encounter. A and B are
       outlined; tags show the cues defined above (<b>slows</b>, <b>goes</b>) and standing (<b>waits</b>); the
       diamond is the conflict point; t counts from the first passage, or from the moment A crosses into the target
-      lane.</p>
+      lane. Footprints are smoothed for display over half a second; speeds and cues are not.</p>
 
     <h3 class="title is-4 group-title">Yielding and replies</h3>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
         <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="480"
-             alt="Replay at a German intersection: a car stops and a pedestrian crosses">
+             alt="Replay in a school zone: a cyclist eases off, a car stops, and the cyclist crosses">
         <h4>A yield, answered</h4>
-        <p>inD. The car B slows; 0.7 s later the pedestrian A sets off and crosses. B waits 9 s before moving
-          again.</p>
+        <p>varieD. The cyclist A eases off first; the car B then slows to a stop, and 0.8 s later the cyclist
+          picks up speed and crosses, 2.6 s ahead of the car.</p>
       </div>
       <div class="column is-half replay-card">
         <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="480"
