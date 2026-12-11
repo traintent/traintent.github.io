@@ -1,0 +1,13 @@
+.build/
+__pycache__/
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.csv
+*.gz
+*.zip
+*.npy
+*.npz
+*.pkl
+.env*

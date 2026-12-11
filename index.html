@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Traffic Intent from Above</title>
+  <meta name="description" content="Case study on nine drone trajectory datasets: how road users share space and how commitment, yielding and lane changes show up in motion.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reading Traffic Intent from Above">
+  <meta property="og:description" content="What drone trajectories reveal about intent, yielding and commitment between road users.">
+  <meta property="og:image" content="static/images/preview.png">
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">Reading Traffic Intent from Above</h1>
+      <p class="subtitle is-5 lede">How road users share space, and what their motion tells each other about yielding,
+        commitment and lane changes</p>
+      <p class="kicker">Case study · preliminary analysis · nine drone datasets</p>
+      <div class="publication-links">
+        <a class="button is-normal is-rounded is-dark" href="#findings">Findings</a>
+        <a class="button is-normal is-rounded is-dark" href="#replays">Replays</a>
+        <a class="button is-normal is-rounded is-dark" href="#strong">Strong interactions</a>
+        <a class="button is-normal is-rounded is-dark" href="#limits">Limits</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img class="replay" src="static/media/squeeze-past.webp" width="640" height="480"
+           alt="Replay: two cars meet on a narrow street; one slows and the other passes first">
+      <p class="caption">A narrow street in a Flemish school zone. B slows; half a second later A speeds up, and the
+        two pass each other below 15 km/h. No word is exchanged, yet the order is settled.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light" id="question">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">The question</h2>
+        <div class="content has-text-justified">
+          <p>Road users rarely talk; they move. A drone records only that motion, so intent and belief appear as
+            traces: who slows, who goes, and whether one move answers another. Each trace was tested against
+            <em>pseudo-pairs</em>, road users in the same role drawn from other recordings, which keep the timing of
+            the role but break the link to the real partner. What survives that test is interaction, not
+            coincidence.</p>
+          <p>The material: 45,248 urban encounters (crossing, merging, squeezing past) and 7,537 highway lane
+            changes. Speeds are estimated from past positions only, as a road user would perceive them; a
+            <em>cue</em> is a noticeable speed change within two seconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="data">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Data</h2>
+    <div class="table-container">
+      <table class="table is-fullwidth is-narrow data-table">
+        <thead><tr><th>Dataset</th><th>Setting</th><th class="num">Recordings</th><th class="num">Analysed</th></tr></thead>
+        <tbody>
+          <tr><td>inD</td><td>German intersections</td><td class="num">33</td><td class="num">4,354 encounters</td></tr>
+          <tr><td>rounD</td><td>German roundabouts</td><td class="num">24</td><td class="num">12,692 encounters</td></tr>
+          <tr><td>uniD</td><td>Campus street with heavy foot traffic</td><td class="num">13</td><td class="num">4,106 encounters</td></tr>
+          <tr><td>hetroD</td><td>Mixed urban traffic</td><td class="num">2</td><td class="num">591 encounters</td></tr>
+          <tr><td>SinD</td><td>Signalised intersection, Tianjin</td><td class="num">23</td><td class="num">5,997 encounters</td></tr>
+          <tr><td>varieD</td><td>Flemish school zones, narrow streets</td><td class="num">21</td><td class="num">17,508 encounters</td></tr>
+          <tr><td>highD</td><td>German motorways</td><td class="num">60</td><td class="num">2,794 lane changes</td></tr>
+          <tr><td>exiD</td><td>Motorway entries and exits</td><td class="num">92</td><td class="num">3,659 lane changes</td></tr>
+          <tr><td>AD4CHE</td><td>Congested Chinese expressways</td><td class="num">66</td><td class="num">1,084 lane changes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light" id="findings">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">What motion reveals</h2>
+    <p class="section-lede">Each card pairs an observation, measured beyond chance, with what it implies for how a
+      human driver plans and decides.</p>
+    <div class="finding-list">
+      <div class="finding">
+        <p class="tag-line">Commitment</p>
+        <h3>One takes the passive role, the other the active one</h3>
+        <p>Simultaneous yielding: 7.2 % of real pairs against 11.0 % of pseudo-pairs; when squeezing past on narrow
+          streets, 12.8 % against 36.2 %.</p>
+        <p class="planning">Drivers settle the passing order early and keep it legible. Two parties yielding at once
+          is the failure that coordination avoids.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Intent read</p>
+        <h3>Pedestrians and cyclists answer a yield; vehicles do not</h3>
+        <p>After a vehicle slows, the pedestrian or cyclist sets off within 3 s more often than chance
+          (+5.9 percentage points). A vehicle receiving the same cue shows no reply (+0.3).</p>
+        <p class="planning">Deceleration is a message vulnerable road users act on. Between vehicles the decision
+          rests on priority rules, arrival order or cues outside speed, such as position and indicators.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Assertion</p>
+        <h3>Speeding up does not buy the right of way</h3>
+        <p>After the first road user accelerates, the other yields <em>less</em> often than chance
+          (−3.3 points).</p>
+        <p class="planning">An aggressive approach is not read as a claim that others concede.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Belief update</p>
+        <h3>The expected order changes during the approach</h3>
+        <p>The road user predicted to pass first at the start of an encounter did not in 32 % of cases; 8 % show
+          two or more reversals.</p>
+        <p class="planning">Plans are revised continuously, not fixed on arrival; repeated reversals mark genuine
+          hesitation.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Deadlock</p>
+        <h3>A standoff ends when someone moves</h3>
+        <p>67 standoffs (0.15 %), resolved in a median 3.2 s. The first to move off went first in 49 of 59.</p>
+        <p class="planning">Starting to move works as a claim, and the other party accepts it.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Shared triggers</p>
+        <h3>Many joint moves have a common cause</h3>
+        <p>Both parties moving off within the same moment exceeds chance by 4.4 points (9.0 at the signalised
+          junction), about as much as a reply to a yield.</p>
+        <p class="planning">Decisions couple through signals and third parties; a pair is rarely an isolated
+          negotiation.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Lane change</p>
+        <h3>No request, no grant</h3>
+        <p>During the lane changer's sideways drift, the target-lane follower slows no more often than chance
+          (4.0 % against 4.0 %). Once A is in front, it decelerates 0.20 m/s² more than the follower left
+          behind.</p>
+        <p class="planning">The lane changer decides alone by accepting a gap; the follower adapts afterwards.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Cost</p>
+        <h3>Failed coordination is cheap; tight cut-ins are not</h3>
+        <p>Both yielding at once costs the pair about 1 s; standoffs and shared waits cost 14–18 s but occur in
+          under 1 % of encounters. In congestion, cut-ins into gaps under 1 s slow the next three followers by
+          0.3–0.5 m/s.</p>
+        <p class="planning">At these sites, throughput is lost to tight gap acceptance more than to negotiation.</p>
+      </div>
+    </div>
+
+    <div class="figure-block">
+      <img src="static/figures/bi_urban_patterns.png" loading="lazy" width="1800" height="561"
+           alt="Bar charts of negotiation patterns in real pairs and pseudo-pairs, with differences and who yields">
+      <p class="caption"><strong>Urban patterns.</strong> (a) Share of each pattern before the first passage,
+        real against pseudo-pairs; (b) the difference with 95 % intervals; (c) who yields, by road-user pair.</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/bi_urban_cues.png" loading="lazy" width="1800" height="681"
+           alt="Charts of replies to speed cues by sender and receiver type and by dataset">
+      <p class="caption"><strong>Replies to cues.</strong> How often a yield is answered by a start within
+        0.3–3 s, beyond chance, by sender and receiver and by dataset, beside moves of the same type.</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/bi_highway.png" loading="lazy" width="1800" height="765"
+           alt="Charts of follower timing and responses around highway lane changes">
+      <p class="caption"><strong>Lane changes.</strong> When the target-lane follower first slows, real against
+        pseudo-followers, and its response relative to the original-lane follower.</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/bi_bottleneck.png" loading="lazy" width="1800" height="677"
+           alt="Charts of the time cost of each pattern, spill-over to later road users, and disturbance behind cut-ins">
+      <p class="caption"><strong>Cost.</strong> (a) Extra time lost by the pair per pattern within the same
+        movement; (b) delay passed to road users arriving in the next 20 s; (c) extra speed drop behind highway
+        cut-ins, by position in the queue.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="replays">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Replays</h2>
+    <p class="section-lede">Recorded trajectories at real speed, each cropped to one encounter. A and B are
+      outlined; tags show the cues defined above (<b>slows</b>, <b>goes</b>) and standing (<b>waits</b>); the
+      diamond is the conflict point; t counts from the first passage, or from the moment A crosses into the target
+      lane.</p>
+
+    <h3 class="title is-4 group-title">Yielding and replies</h3>
+    <div class="columns is-multiline">
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="480"
+             alt="Replay at a German intersection: a car stops and a pedestrian crosses">
+        <h4>A yield, answered</h4>
+        <p>inD. The car B slows; 0.7 s later the pedestrian A sets off and crosses. B waits 9 s before moving
+          again.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="480"
+             alt="Replay at a signalised intersection: one car slows and a waiting car moves off">
+        <h4>A yield, or a green light?</h4>
+        <p>SinD. B slows; 0.4 s later the waiting car A moves off and crosses 1.7 s ahead of B. Signal phases
+          were not used, so a shared trigger cannot be ruled out. No orthophoto is published for SinD; the grey
+          underlay is every track of the recording.</p>
+      </div>
+    </div>
+
+    <h3 class="title is-4 group-title">Settling the order</h3>
+    <div class="columns is-multiline">
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/rule-yield.webp" loading="lazy" width="640" height="480"
+             alt="Replay at a roundabout: an entering car stops for a circulating car">
+        <h4>Priority by rule</h4>
+        <p>rounD. The entering car B stops 5 s before the circulating car A arrives; A holds 8 m/s throughout.
+          Nothing is negotiated, so there is nothing to answer.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/roundabout-flips.webp" loading="lazy" width="640" height="480"
+             alt="Replay at a roundabout: a truck and a car both start, then the car backs off">
+        <h4>Two starts, one winner</h4>
+        <p>rounD. The truck A waits; the car B speeds up first. 1.6 s later the truck moves off too, and the car
+          eases off, passing 3.7 s behind.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/order-flips.webp" loading="lazy" width="640" height="480"
+             alt="Replay at an intersection: two cars slow for six seconds before one goes">
+        <h4>Hesitation</h4>
+        <p>inD. Both slow for 6 s and the predicted order flips four times. A, which had stopped, goes first; B,
+          creeping at 1 m/s, passes 4 s later.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/standoff.webp" loading="lazy" width="640" height="480"
+             alt="Replay in a school zone: two cars stop, then one moves off first">
+        <h4>Standoff, broken by the first mover</h4>
+        <p>varieD. Both cars stand near the conflict point. After 1.4 s, A moves off first and passes; B follows
+          2.0 s later.</p>
+      </div>
+    </div>
+
+    <h3 class="title is-4 group-title">Lane changes</h3>
+    <div class="replay-stack">
+      <div class="replay-card">
+        <img class="replay wide" src="static/media/lane-change-free.webp" loading="lazy" width="960" height="320"
+             alt="Replay on a motorway: a fast car moves in front of a truck">
+        <h4>No grant needed</h4>
+        <p>highD. A, 10 m/s faster, drifts for 2.8 s and moves in 0.95 s ahead of the truck B. The truck's speed
+          does not change before or after.</p>
+      </div>
+      <div class="replay-card">
+        <img class="replay wide" src="static/media/cut-in-wave.webp" loading="lazy" width="960" height="540"
+             alt="Replay in congested expressway traffic: a car cuts in and the cars behind brake">
+        <h4>A cut-in that travels back</h4>
+        <p>AD4CHE. In stop-and-go traffic at 3 m/s, A enters a 0.49 s gap. B brakes; within 6 s the next three
+          followers lose 4.1, 3.8 and 1.1 m/s. Much of that drop belongs to the wave itself: matched against
+          followers without a cut-in, the extra loss averages about 0.4 m/s.</p>
+      </div>
+      <div class="replay-card replay-narrow">
+        <img class="replay" src="static/media/lane-change-opening.webp" loading="lazy" width="640" height="480"
+             alt="Replay on a motorway section: a follower slows before a car changes lanes in front of it">
+        <h4>An invitation that is not one</h4>
+        <p>exiD. B slows 1 s before A begins to drift, then A moves in 0.97 s ahead. B was 7 m/s faster and
+          closing anyway; such early slowing is no more frequent than in pseudo-pairs (4.3 % against 4.2 %).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light" id="strong">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Strong interactions</h2>
+    <p class="section-lede">Selected by threshold, not by judgement: motion alone cannot establish intent or fault.
+      Prevalence in the analysed data:</p>
+    <div class="stat-row">
+      <div class="stat"><span class="stat-value">279</span><span class="stat-label">of 8,626 vehicle–pedestrian
+        or cyclist encounters with under 1 s between passages, neither party stopping</span></div>
+      <div class="stat"><span class="stat-value">73</span><span class="stat-label">where the vehicle went first and
+        the pedestrian or cyclist gave way, under 1.5 s apart</span></div>
+      <div class="stat"><span class="stat-value">407</span><span class="stat-label">of 7,537 lane changes into a
+        gap under 0.4 s</span></div>
+      <div class="stat"><span class="stat-value">1.3 %</span><span class="stat-label">of highD vehicles spend at
+        least 3 s under 0.4 s headway faster than 79 km/h</span></div>
+    </div>
+    <div class="columns is-multiline">
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/near-miss-ped.webp" loading="lazy" width="640" height="480"
+             alt="Replay on a campus street: a car crosses just behind a walking pedestrian">
+        <h4>0.2 s behind a pedestrian</h4>
+        <p>uniD. A car at 10.7 m/s crosses the pedestrian's path 0.2 s after the pedestrian. Neither shows a
+          speed cue.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/forced-stop.webp" loading="lazy" width="640" height="480"
+             alt="Replay at an intersection: a pedestrian stops as a car accelerates through">
+        <h4>Pedestrian halted</h4>
+        <p>inD. The car slows to 2.5 m/s, then accelerates towards the crossing; 0.6 s later the pedestrian
+          stops. A second later they walk on and cross 0.6 s behind the car.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/cyclist-squeezed.webp" loading="lazy" width="640" height="480"
+             alt="Replay in mixed traffic: a car pulls out and a cyclist brakes">
+        <h4>Cyclist cut off</h4>
+        <p>hetroD. The car pulls out; 0.7 s later the cyclist brakes and crosses 0.8 s behind it.</p>
+      </div>
+      <div class="column is-half replay-card">
+        <img class="replay" src="static/media/hard-cut-in.webp" loading="lazy" width="640" height="480"
+             alt="Replay on a motorway: a truck moves in front of a faster car, which brakes">
+        <h4>Hard cut-in</h4>
+        <p>exiD. A truck at 21 m/s moves in front of a car doing 30 m/s, leaving 0.36 s. The car brakes during the
+          drift, from 29 to 20 m/s.</p>
+      </div>
+    </div>
+    <div class="replay-stack">
+      <div class="replay-card">
+        <img class="replay wide" src="static/media/tailgating.webp" loading="lazy" width="960" height="320"
+             alt="Replay on a motorway: a car follows another very closely">
+        <h4>Tailgating</h4>
+        <p>highD. 11.6 s at 88 km/h with a median headway of 0.27 s, about 6 m.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Limits</h2>
+    <div class="content">
+      <ul>
+        <li>Intent and belief are inferred from motion. Gaze, gestures, indicators and lights are not in the data.</li>
+        <li>Positions were smoothed by the data providers; cue timing carries their filtering.</li>
+        <li>Paths are taken as driven, so only timing is negotiated; sideways yielding enters through narrow-street
+          encounters alone.</li>
+        <li>Results are associations against pseudo-pairs, not causal effects. Signal phases were not used.</li>
+        <li>The congested tight-gap effect rests on about 300 lane changes, mostly from AD4CHE, and was found among
+          several subgroups: treat it as exploratory.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="credits">
+  <div class="container is-max-desktop">
+    <div class="content">
+      <p><strong>Data.</strong> highD, inD, rounD, exiD, uniD and hetroD by fka / levelXdata; SinD (signalised
+        intersection dataset, Tianjin); AD4CHE (aerial dataset for China's congested highways and expressways);
+        varieD school-zone UAV dataset (Zenodo), orthophotos © Digitaal Vlaanderen. Each dataset is used for
+        non-commercial research under its own terms; no recordings are redistributed here.</p>
+      <p><strong>Page.</strong> Built on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic
+        Project Page Template</a> (CC BY-SA 4.0), which applies to template components only. Replays and figures:
+        see <a href="MEDIA_NOTICE.md">media notice</a>.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
