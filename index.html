@@ -150,7 +150,9 @@
             <td>I am coming in</td><td>Not during the drift: the target-lane follower slows no more often than
             chance (4.0 % against 4.0 %). It adapts once the lane changer is in front.</td></tr>
           <tr><td><span class="mk mk-press"></span>Pressure</td><td>holds a very short headway</td>
-            <td>let me past</td><td>No rate measured. In one highway case below, the leader moves aside.</td></tr>
+            <td>let me past</td><td>Yes, by giving up the lane: in the fast lane, the leader starts moving
+            right within 4 s more than twice as often as at a normal headway (7.3 % against 3.1 %). It does not
+            speed up instead.</td></tr>
         </tbody>
       </table>
     </div>
@@ -254,6 +256,17 @@
           (4.0 % against 4.0 %). Once A is in front, it decelerates 0.20 m/s² more than the follower left
           behind.</p>
         <p class="planning">The lane changer decides alone by accepting a gap; the follower adapts afterwards.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Pressure</p>
+        <h3>Pressed from behind, the leader gives up the lane</h3>
+        <p>In the fast lane, a leader followed under 0.4 s starts moving right within the next 4 s in 7.3 % of
+          seconds, against 3.1 % at 1.5–3 s headway (odds ratio 2.6, 95 % CI 2.2–3.2), adjusted for speed,
+          closing speed, room in the right lane and the leader's own headway. The rate rises step by step as the
+          headway shrinks. Leaders are no more likely to speed up (odds ratio 1.0) or to move left from a middle
+          lane.</p>
+        <p class="planning">Headway is a message too. A close follower is read as wanting the lane, and the
+          leader answers by moving over, not by speeding up.</p>
       </div>
       <div class="finding">
         <p class="tag-line">Cost</p>
@@ -518,8 +531,9 @@
       <a href="static/figures/storyboard-tailgating.png"><img src="static/figures/storyboard-tailgating.png" loading="lazy" width="2112" height="600"
            alt="Storyboard: a car follows 0.2 s behind another; the leader drifts to the right lane and the follower speeds up"></a>
       <p class="caption">highD. For 8 s at about 110 km/h, A holds about 0.2 s behind B. B drifts into the right
-        lane; A speeds up 1.6 s after the drift begins, before B has crossed the lane line. Whether the pressure
-        caused the move, motion alone cannot tell.</p>
+        lane; A speeds up 1.6 s after the drift begins, before B has crossed the lane line. One case cannot show
+        cause, but across highD, fast-lane leaders followed this closely move over more than twice as often as at
+        a normal headway.</p>
     </div>
   </div>
 </section>
@@ -534,6 +548,11 @@
         <li>Paths are taken as driven, so only timing is negotiated; sideways yielding enters through narrow-street
           encounters alone.</li>
         <li>Results are associations against pseudo-pairs, not causal effects. Signal phases were not used.</li>
+        <li>The pressure result compares leaders at different headways, adjusted for speed, closing speed, room
+          in the right lane and their own headway. highD has no indicator data, so a leader already signalling and
+          a follower closing up in response cannot be ruled out; counting only moves that start 3–7 s later, the
+          effect shrinks but remains (odds ratio 1.9, 95 % CI 1.4–2.5). It is largest just after the follower
+          closes in (1.7 after four seconds of pressure).</li>
         <li>The congested tight-gap effect rests on about 300 lane changes, mostly from AD4CHE, and was found among
           several subgroups: treat it as exploratory.</li>
       </ul>
