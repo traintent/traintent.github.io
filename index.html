@@ -27,9 +27,11 @@
       <div class="publication-links">
         <a class="button is-normal is-rounded is-dark" href="#mechanism">Mechanism</a>
         <a class="button is-normal is-rounded is-dark" href="#findings">Findings</a>
+        <a class="button is-normal is-rounded is-dark" href="#game">Game</a>
         <a class="button is-normal is-rounded is-dark" href="#exchanges">Exchanges</a>
         <a class="button is-normal is-rounded is-dark" href="#replays">Replays</a>
         <a class="button is-normal is-rounded is-dark" href="#strong">Strong interactions</a>
+        <a class="button is-normal is-rounded is-dark" href="#answers">Answers</a>
         <a class="button is-normal is-rounded is-dark" href="#scope">Scope</a>
       </div>
     </div>
@@ -298,6 +300,81 @@
   </div>
 </section>
 
+<section class="section" id="game">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Claiming and giving road right, as a game</h2>
+    <p class="section-lede">The prize is passing first. Each game structure predicts something the data can check:
+      who wins, how long a stall lasts, what a signal buys. The tests use 3,063 encounters in which both passing
+      orders were still open (left turns, roundabout entries, motorway merges) and 64 urban standoffs.</p>
+    <div class="stat-row stat-four">
+      <div class="stat"><span class="stat-value">20 of 24</span><span class="stat-label">standoffs ended by the road
+        user with the longer queue behind it</span></div>
+      <div class="stat"><span class="stat-value">13.7 s</span><span class="stat-label">burnt standing by the pair, for
+        a 3.9 s gain to the one who goes first</span></div>
+      <div class="stat"><span class="stat-value">17.5 s</span><span class="stat-label">lost per standoff, matching the
+        18 s measured over the whole passage</span></div>
+      <div class="stat"><span class="stat-value">0 of 6</span><span class="stat-label">game structures that predict
+        the order better than the traffic state</span></div>
+    </div>
+
+    <h3 class="title is-5 mech-h">Each structure against the data</h3>
+    <div class="table-container">
+      <table class="table is-fullwidth msg-table game-table">
+        <thead><tr><th>Structure</th><th>Predicts</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td>War of attrition</td><td>In a stall, the road user with the lower cost of waiting outlasts the
+            other; the pair burns about what going first is worth.</td>
+            <td><strong>Fails.</strong> The one under more pressure goes first, the pair burns 3.5 times the prize,
+              and stall length ignores the stakes (ρ = −0.06).</td></tr>
+          <tr><td>Commitment race</td><td>Whoever reaches its point of no return first takes the order.</td>
+            <td><strong>Fails.</strong> At equal arrival time the nearer, slower road user goes first, in all three
+              settings.</td></tr>
+          <tr><td>Chicken, quantal response</td><td>Both weigh delay against collision risk and play a noisy
+            equilibrium.</td>
+            <td><strong>Fits merges.</strong> A second of delay weighs 2.2, a second of overlap 1.0, both yielding
+              5.8; the merger carries the higher go bonus. Prediction gain within noise; at left turns and
+              roundabouts the weights run to their bounds.</td></tr>
+          <tr><td>Leader–follower</td><td>The earlier arrival leads; the other answers.</td>
+            <td>No prediction gain in any setting.</td></tr>
+          <tr><td>Level-k reasoning</td><td>Each reasons one or two steps about the other.</td>
+            <td>Collapses to one step at left turns and roundabouts; overfits merges.</td></tr>
+          <tr><td>Signalling</td><td>An early costly signal reveals urgency, and the sender wins.</td>
+            <td>Early claims and gives point to the winner in all three settings; with the state known they add no
+              prediction.</td></tr>
+          <tr><td>Traffic state</td><td>Arrival order, distance, delay at stake and priority, with no strategy.</td>
+            <td><strong>Best.</strong> At roundabouts it beats the five strategic structures; at left turns and merges,
+              arrival order and priority alone do as well.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="title is-5 mech-h">What this means</h3>
+    <div class="content mech-points">
+      <p><strong>Standoffs are courtesy deadlocks.</strong> Both wait for the other far longer than the prize
+        justifies, and the road user with more pressure behind ends the wait by moving off. The one who moves off
+        passes first in 54 of 64.</p>
+      <p><strong>The order is legible.</strong> Arrival, distance and priority tell who goes first; messages confirm
+        what the state already shows. The commit is the message that counts: the partner answers it by giving way
+        (+32 points after a left-turner commits, +20 after a merger commits).</p>
+      <p><strong>Strategic weights are measurable on merges.</strong> There, delay, risk and the cost of both
+        yielding come out with tight intervals, and the main-lane driver goes with less bonus than the merger.</p>
+      <p class="mech-plan">For a planner: predict the order from arrival, distance and priority; commit clearly when
+        going first; in a standoff, expect the side with the longer queue to move, and move when that side is
+        yours.</p>
+    </div>
+
+    <div class="figure-block">
+      <img src="static/figures/gm_summary.png" loading="lazy" width="2107" height="1514"
+           alt="Four charts: stall survival curves with fitted models, pair stall time against the value of going first, who breaks a standoff, and held-out prediction gains of game structures">
+      <p class="caption"><strong>Game structures.</strong> (a) Share of stalls still unresolved after T seconds,
+        with the constant-rate war of attrition (dotted) and the war of attrition with a mix of patience types
+        (dashed). (b) Pair stall time against the extra wait of the road user who goes second. (c) Who breaks a
+        standoff, with 95 % intervals. (d) Held-out prediction of the passing order by each structure, as gain over
+        arrival order and priority, with 95 % intervals over recordings.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="exchanges">
   <div class="container is-max-desktop exchanges">
     <h2 class="title is-3 has-text-centered">Exchanges, frame by frame</h2>
@@ -515,6 +592,56 @@
   </div>
 </section>
 
+<section class="section hero is-light" id="answers">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Answers</h2>
+    <p class="section-lede">The opening questions, answered from the drone data.</p>
+    <div class="content answers">
+      <h3>Do road users respond to the ego, in cluttered streets and on highways?</h3>
+      <p>Yes, through a few channels. In streets the roles split, one yielding and one going, more cleanly than
+        chance; pedestrians and cyclists take a vehicle's slow-down as an offer (+5.9 points); a committed
+        left-turner or merger makes the partner give way. On highways the follower adapts once the lane changer is
+        in front, a close follower makes the fast-lane leader move over (odds ratio 2.6), merging lags move aside at
+        short headways, and congested merges alternate like a zipper (0.60 against 0.47 at random). Claims below
+        commitment, sideways drift and gives draw no measurable reply.</p>
+      <h3>What more can the drone view log?</h3>
+      <p>The passing order as a state (open, settled, contested); each road user's commitment, whether it can still
+        stop comfortably; messages as deviations from a free pass (claim, probe, commit, give, offer, drift);
+        exchange sequences and their turns; how uncertain the order is over time; stall durations with the queue
+        behind; merge alternation; and the time each pattern costs. Gaze, gestures, indicators and brake lights lie
+        outside it.</p>
+      <h3>Is intent exchanged and belief updated?</h3>
+      <p>Intent travels as motion and is read. The expected order reverses during the approach in 32 % of
+        encounters, and the more turns an exchange takes, the more often it overturns the default: at roundabouts
+        15 %, 37 % and 44 % for zero, one and two or more turns, with arrival closeness held equal. Exchanges are
+        short: no message or a single turn covers 80–98 % of encounters. An observer reading only the motion state
+        predicts the order as well as one also given the message history, because the messages are part of the
+        state.</p>
+      <h3>How does negotiation keep a bottleneck from forming?</h3>
+      <p>By settling the order early and legibly. Failures that cost real time are rare: standoffs and shared waits,
+        under 1 % of encounters, cost a pair 14–18 s, while both yielding at once costs about 1 s. Standoffs end when
+        the side with more pressure behind moves off. On highways, tight cut-ins in congestion slow the next three
+        followers, and zipper alternation keeps congested merges orderly.</p>
+      <h3>What can be modelled beyond slowing and speeding up?</h3>
+      <p>Commitment (passing the point where stopping needs hard braking), sideways drift and moving aside, headway
+        pressure, stopping short and creeping, turns and repairs, contests in which neither order stays feasible
+        (32 % of open motorway merges), stalls and how they break, and multi-party order such as zipper
+        alternation.</p>
+      <h3>What does game theory predict, and what holds?</h3>
+      <p>Trajectory-fitted games in the literature favour noisy, quantal-response equilibria over exact Nash, treat
+        equilibrium selection as the core problem of who goes first, and model lane changes as signalling. Here the
+        quantal-response Chicken game fits motorway merges, the war of attrition fails for standoffs, signalling
+        appears as early claims that confirm the state, and the priority rule and arrival order select the
+        equilibrium in most encounters.</p>
+      <h3>Which vision data close the gaps?</h3>
+      <p>Data with gaze, gestures and lights: WTS (overhead, vehicle and pedestrian views, with gaze for a subset); PIE, JAAD and
+        PSI (pedestrian crossing intent and looking); LOKI with tail-light labels and ROAD-Waymo (indicators and
+        braking); and roadside sets such as TUMTraf V2X and DAIR-V2X, which pair an overhead-like view with vehicle
+        cameras.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="scope">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Scope and method</h2>
@@ -526,6 +653,8 @@
         <li>Effects are measured as the excess over pseudo-pairs; signal phases lie outside the data.</li>
         <li>The pressure result is adjusted for speed, closing speed, room in the right lane and the leader's own headway. It holds for moves that start 3–7 s later (odds ratio 1.9, 95 % CI 1.4–2.5), beyond the usual lead of an indicator, and peaks just after the follower closes in (1.7 after four seconds of pressure).</li>
         <li>The congested tight-gap effect rests on about 300 lane changes, mostly from AD4CHE, one of several subgroups examined.</li>
+        <li>The standoff tests rest on 64 standoffs, 57 of them in the Flemish school streets; the queue behind is known for both road users in 42.</li>
+        <li>Game structures are fitted to one decision per encounter, the moment both orders are open, and scored on recordings held out of the fit.</li>
       </ul>
     </div>
   </div>
