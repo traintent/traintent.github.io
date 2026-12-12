@@ -39,10 +39,10 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <img class="replay" src="static/media/front.webp" width="640" height="480"
+      <img class="replay" src="static/media/front.webp" width="640" height="709"
            alt="Replay at a German intersection: a car slows and a waiting pedestrian steps out and crosses">
       <p class="caption">A German intersection. The car B slows; 0.8 s later the waiting pedestrian A steps out
-        and crosses while the car stands. Motion settles the order.</p>
+        and crosses while the car stands. Motion settles the order; the graph below the replay records the offer and its answer as they happen.</p>
     </div>
   </div>
 </section>
@@ -346,19 +346,19 @@
     <p class="section-lede">Recorded trajectories at real speed, each cropped to one encounter. A and B are
       outlined; tags show the cues defined above (<b>slows</b>, <b>goes</b>) and standing (<b>waits</b>); the
       diamond is the conflict point; t counts from the first passage, or from the moment A crosses into the target
-      lane. Footprints are smoothed over half a second for display.</p>
+      lane. Footprints are smoothed over half a second for display. Under each replay, the exchange graph builds up as it plays: an edge appears dashed when a cue is sent and turns solid, with its lag, when the partner answers; the last frame matches the storyboard graph.</p>
 
     <h3 class="title is-4 group-title">Yielding and replies</h3>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="709"
              alt="Replay in a school zone: a cyclist eases off, a car stops, and the cyclist crosses">
         <h4>A yield, answered</h4>
         <p>varieD. The cyclist A eases off first; the car B then slows to a stop, and 0.8 s later the cyclist
           picks up speed and crosses, 2.6 s ahead of the car.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="709"
              alt="Replay at a signalised intersection: one car slows and a waiting car moves off">
         <h4>A yield, or a green light?</h4>
         <p>SinD. B slows; 0.4 s later the waiting car A moves off and crosses 1.7 s ahead of B. At a signalised junction a green light can trigger both. SinD has no orthophoto; the grey underlay is every track of the recording.</p>
@@ -368,28 +368,28 @@
     <h3 class="title is-4 group-title">Settling the order</h3>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/rule-yield.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/rule-yield.webp" loading="lazy" width="640" height="709"
              alt="Replay at a roundabout: an entering car stops for a circulating car">
         <h4>Priority by rule</h4>
         <p>rounD. The entering car B stops 5 s before the circulating car A arrives; A holds 8 m/s throughout.
           The rule settles the order before either arrives.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/roundabout-flips.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/roundabout-flips.webp" loading="lazy" width="640" height="709"
              alt="Replay at a roundabout: a truck and a car both start, then the car backs off">
         <h4>Two starts, one winner</h4>
         <p>rounD. The truck A waits; the car B speeds up first. 1.6 s later the truck moves off too, and the car
           eases off, passing 3.7 s behind.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/order-flips.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/order-flips.webp" loading="lazy" width="640" height="709"
              alt="Replay at an intersection: two cars slow for six seconds before one goes">
         <h4>Hesitation</h4>
         <p>inD. Both slow for 6 s and the predicted order flips four times. A, which had stopped, goes first; B,
           creeping at 1 m/s, passes 4 s later.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/standoff.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/standoff.webp" loading="lazy" width="640" height="709"
              alt="Replay in a school zone: two cars stop, then one moves off first">
         <h4>Standoff, broken by the first mover</h4>
         <p>varieD. Both cars stand near the conflict point. After 1.4 s, A moves off first and passes; B follows
@@ -400,20 +400,20 @@
     <h3 class="title is-4 group-title">Lane changes</h3>
     <div class="replay-stack">
       <div class="replay-card">
-        <img class="replay wide" src="static/media/lane-change-free.webp" loading="lazy" width="960" height="320"
+        <img class="replay wide" src="static/media/lane-change-free.webp" loading="lazy" width="960" height="549"
              alt="Replay on a motorway: a fast car moves in front of a truck">
         <h4>Gap taken</h4>
         <p>highD. A, 10 m/s faster, drifts for 2.8 s and moves in 0.95 s ahead of the truck B. The truck holds its speed throughout.</p>
       </div>
       <div class="replay-card">
-        <img class="replay wide" src="static/media/cut-in-wave.webp" loading="lazy" width="960" height="540"
+        <img class="replay wide" src="static/media/cut-in-wave.webp" loading="lazy" width="960" height="769"
              alt="Replay in congested expressway traffic: a car cuts in and the cars behind brake">
         <h4>A cut-in that travels back</h4>
         <p>AD4CHE. In stop-and-go traffic at 3 m/s, A enters a 0.49 s gap. B brakes; within 6 s the next three
           followers lose 4.1, 3.8 and 1.1 m/s. Matched against followers without a cut-in, the cut-in adds about 0.4 m/s to that drop; the rest is the wave.</p>
       </div>
       <div class="replay-card replay-narrow">
-        <img class="replay" src="static/media/lane-change-opening.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/lane-change-opening.webp" loading="lazy" width="640" height="709"
              alt="Replay on a motorway section: a follower slows before a car changes lanes in front of it">
         <h4>Slowing before the drift</h4>
         <p>exiD. B slows 1 s before A begins to drift, then A moves in 0.97 s ahead. B was 7 m/s faster and closing; early slowing like this occurs at its pseudo-pair rate (4.3 % against 4.2 %).</p>
@@ -438,26 +438,26 @@
     </div>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/near-miss-ped.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/near-miss-ped.webp" loading="lazy" width="640" height="709"
              alt="Replay on a campus street: a car crosses just behind a walking pedestrian">
         <h4>0.2 s behind a pedestrian</h4>
         <p>uniD. A car at 10.7 m/s crosses the pedestrian's path 0.2 s after the pedestrian. Both hold their speed.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/forced-stop.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/forced-stop.webp" loading="lazy" width="640" height="709"
              alt="Replay at an intersection: a pedestrian stops as a car accelerates through">
         <h4>Pedestrian halted</h4>
         <p>inD. The car slows to 2.5 m/s, then accelerates towards the crossing; 0.6 s later the pedestrian
           stops. A second later they walk on and cross 0.6 s behind the car.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/cyclist-squeezed.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/cyclist-squeezed.webp" loading="lazy" width="640" height="709"
              alt="Replay in mixed traffic: a car pulls out and a cyclist brakes">
         <h4>Cyclist cut off</h4>
         <p>hetroD. The car pulls out; 0.7 s later the cyclist brakes and crosses 0.8 s behind it.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/hard-cut-in.webp" loading="lazy" width="640" height="480"
+        <img class="replay" src="static/media/hard-cut-in.webp" loading="lazy" width="640" height="709"
              alt="Replay on a motorway: a truck moves in front of a faster car, which brakes">
         <h4>Hard cut-in</h4>
         <p>exiD. A truck at 21 m/s moves in front of a car doing 30 m/s, leaving 0.36 s. The car brakes during the
@@ -466,7 +466,7 @@
     </div>
     <div class="replay-stack">
       <div class="replay-card">
-        <img class="replay wide" src="static/media/tailgating.webp" loading="lazy" width="960" height="320"
+        <img class="replay wide" src="static/media/tailgating.webp" loading="lazy" width="960" height="549"
              alt="Replay on a motorway: a car follows another very closely until the leader moves to the right lane">
         <h4>Tailgating, and a lane given up</h4>
         <p>highD. For 8 s at about 110 km/h, A holds about 0.2 s (5–6 m) behind B in the fast lane. B then moves
