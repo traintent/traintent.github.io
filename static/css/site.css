@@ -53,19 +53,20 @@ img.replay { display: block; width: 100%; height: auto; border-radius: 10px; bac
 .storyboard img { display: block; width: 100%; height: auto; border-radius: 10px; background: #111820; }
 .model-figure { margin: 0.5rem 0 0; overflow-x: auto; }
 .model-figure svg { display: block; width: 100%; min-width: 720px; height: auto; }
-.mech text { font-family: inherit; fill: #1f2a36; }
-.mech .node { fill: #ffffff; font-size: 18px; font-weight: 700; text-anchor: middle; }
-.mech .actor { font-size: 14px; font-weight: 600; text-anchor: middle; }
+/* SciencePlots IEEE text, as in the figures and storyboards: Times serif, STIX fallback */
+.mech text { font-family: "Times New Roman", Times, "STIX Two Text", STIXGeneral, "Liberation Serif", "Nimbus Roman", serif; fill: #1f2a36; }
+.mech .node { fill: #ffffff; font-size: 19.5px; font-weight: 700; text-anchor: middle; }
+.mech .actor { font-size: 15px; font-weight: 600; text-anchor: middle; }
 .mech .life { stroke: #b8c2cc; stroke-width: 1.5; stroke-dasharray: 5 4; }
-.mech .axis { font-size: 12px; fill: #7a8794; text-anchor: middle; }
+.mech .axis { font-size: 13px; fill: #7a8794; text-anchor: middle; }
 .mech .state { fill: #f3f6f9; stroke: #d5dce3; }
 .mech .state.upd { fill: #fff8e1; stroke: #e7d27a; }
 .mech .state.agree { fill: #eaf4fb; stroke: #a9d2ee; }
-.mech .st { font-size: 13.5px; text-anchor: middle; }
-.mech .step { font-size: 14px; font-weight: 700; text-anchor: middle; }
-.mech .sub { font-size: 12.5px; fill: #5b6773; text-anchor: middle; }
-.mech .nh { font-size: 13.5px; font-weight: 700; }
-.mech .note { font-size: 12.5px; fill: #4a5560; }
+.mech .st { font-size: 14.5px; text-anchor: middle; }
+.mech .step { font-size: 15px; font-weight: 700; text-anchor: middle; }
+.mech .sub { font-size: 13.5px; fill: #5b6773; text-anchor: middle; }
+.mech .nh { font-size: 14.5px; font-weight: 700; }
+.mech .note { font-size: 13.5px; fill: #4a5560; }
 .mech-h { margin-top: 2rem !important; margin-bottom: 0.75rem !important; }
 .msg-table { font-size: 0.92rem; }
 .msg-table td:first-child { white-space: nowrap; font-weight: 600; }
