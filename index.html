@@ -43,8 +43,8 @@
     <div class="hero-body">
       <img class="replay" src="static/media/front.webp" width="640" height="709"
            alt="Replay at a German intersection: a car slows and a waiting pedestrian steps out and crosses">
-      <p class="caption">A German intersection. The car B slows; 0.8 s later the waiting pedestrian A steps out
-        and crosses while the car stands. Motion settles the order; the graph below the replay records the offer and its answer as they happen.</p>
+      <p class="caption">A German intersection. The car B yields; 0.8 s later the waiting pedestrian A steps out
+        and crosses while the car stands. Motion settles the order; the graph below the replay records the yield and its answer as they happen.</p>
     </div>
   </div>
 </section>
@@ -55,11 +55,14 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3 has-text-centered">The question</h2>
         <div class="content has-text-justified">
-          <p>Road users communicate by moving. A drone records that motion, and intent and belief appear in it as traces: who slows, who goes, and which move answers which. Each trace is tested against
-            <em>pseudo-pairs</em>, road users in the same role drawn from other recordings, which keep the timing of the role and break the link to the real partner. What survives that test is interaction.</p>
+          <p>Road users communicate by moving. A drone records that motion, and intent and belief appear in it as
+            communicative acts: who yields, who claims the right of way, and which act answers which. Each act is
+            tested against <em>state-matched control pairs</em>: road users in the same role and situation, taken
+            from other recordings, who never met. They give the rate at which the same reply occurs without the act;
+            what exceeds that rate is interaction.</p>
           <p>The material: 45,248 urban encounters (crossing, merging, squeezing past) and 7,537 highway lane
-            changes. Speeds are estimated from past positions, as a road user perceives them; a
-            <em>cue</em> is a noticeable speed change within two seconds.</p>
+            changes. Speeds are estimated from past positions, as a road user perceives them. A <em>yield</em> is a
+            noticeable slowing within two seconds; a <em>claim</em> is a noticeable speeding up or moving off.</p>
         </div>
       </div>
     </div>
@@ -76,7 +79,7 @@
     <figure class="model-figure">
       <svg viewBox="0 0 960 440" role="img" aria-labelledby="mech-title mech-desc">
         <title id="mech-title">One exchange of intent and belief, step by step</title>
-        <desc id="mech-desc">The car B slows; the pedestrian A revises its belief and sets off 0.8 s later; both then
+        <desc id="mech-desc">The car B yields; the pedestrian A revises its belief and sets off 0.8 s later; both then
           expect A to go first, and A passes before B. Beside each step, what the data show across all encounters.</desc>
         <defs>
           <marker id="ah-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -102,16 +105,16 @@
           <rect x="425" y="100" width="230" height="36" rx="8" class="state"/>
           <text x="540" y="123" class="st">expects: the car goes first</text>
           <!-- 1: signal -->
-          <text x="365" y="163" class="step">① B slows</text>
+          <text x="365" y="163" class="step">① B yields</text>
           <line x1="192" y1="172" x2="532" y2="172" stroke="#D6C01E" stroke-width="3.5" marker-end="url(#ah-y)"/>
           <text x="365" y="192" class="sub">an offer, made with motion</text>
           <!-- 2: read -->
           <rect x="420" y="210" width="240" height="36" rx="8" class="state upd"/>
           <text x="540" y="233" class="st">② revises: the car lets me go</text>
           <!-- 3: reply -->
-          <text x="365" y="281" class="step">③ A sets off, 0.8 s later</text>
+          <text x="365" y="281" class="step">③ A claims, 0.8 s later</text>
           <line x1="538" y1="290" x2="198" y2="290" stroke="#56B4E9" stroke-width="3.5" marker-end="url(#ah-b)"/>
-          <text x="365" y="310" class="sub">the reply: the complementary move</text>
+          <text x="365" y="310" class="sub">the reply: the complementary act</text>
           <!-- 4: commit -->
           <rect x="75" y="328" width="585" height="36" rx="8" class="state agree"/>
           <text x="367" y="351" class="st">④ both expect A first; B stands until A has crossed</text>
@@ -123,11 +126,11 @@
           <text x="690" y="40" class="nh">What the data show</text>
           <line x1="690" y1="52" x2="950" y2="52" stroke="#d5dce3"/>
           <text x="690" y="118" class="note"><tspan x="690">Before: each plans on its own</tspan><tspan x="690" dy="16">expectation of the order.</tspan></text>
-          <text x="690" y="160" class="note"><tspan x="690">① A cue is a noticeable speed change,</tspan><tspan x="690" dy="16">sent before the first passage while</tspan><tspan x="690" dy="16">the partner is in view.</tspan></text>
+          <text x="690" y="160" class="note"><tspan x="690">① An act is a noticeable speed change,</tspan><tspan x="690" dy="16">sent before the first passage while</tspan><tspan x="690" dy="16">the partner is in view.</tspan></text>
           <text x="690" y="222" class="note"><tspan x="690">② Beliefs move: the order expected at</tspan><tspan x="690" dy="16">the start is reversed in 32 % of</tspan><tspan x="690" dy="16">encounters, twice or more in 8 %.</tspan></text>
-          <text x="690" y="278" class="note"><tspan x="690">③ Pedestrians and cyclists take the</tspan><tspan x="690" dy="16">offer within 3 s: +5.9 points over</tspan><tspan x="690" dy="16">chance.</tspan></text>
-          <text x="690" y="342" class="note"><tspan x="690">④ Both yielding at once: 7.2 % of real</tspan><tspan x="690" dy="16">pairs against 11.0 % by chance.</tspan></text>
-          <text x="690" y="398" class="note"><tspan x="690">Chance: pseudo-pairs, the same roles</tspan><tspan x="690" dy="16">taken from other recordings.</tspan></text>
+          <text x="690" y="278" class="note"><tspan x="690">③ Pedestrians and cyclists accept the</tspan><tspan x="690" dy="16">yield within 3 s: +5.9 points above</tspan><tspan x="690" dy="16">state-matched controls.</tspan></text>
+          <text x="690" y="342" class="note"><tspan x="690">④ Mutual yielding: 3.8 points below</tspan><tspan x="690" dy="16">state-matched controls.</tspan></text>
+          <text x="690" y="398" class="note"><tspan x="690">Controls: road users in the same role</tspan><tspan x="690" dy="16">and state, from other recordings.</tspan></text>
         </g>
       </svg>
     </figure>
@@ -139,29 +142,29 @@
       <table class="table is-fullwidth msg-table">
         <thead><tr><th>Message</th><th>Motion</th><th>Says</th><th>Answered?</th></tr></thead>
         <tbody>
-          <tr><td><span class="mk mk-offer"></span>Offer</td><td>slows, or stops short of the conflict</td>
-            <td>you go first</td><td>Pedestrians and cyclists take it, +5.9 points over chance. Vehicles keep their course (+0.3).</td></tr>
+          <tr><td><span class="mk mk-offer"></span>Yield</td><td>slows, or stops short of the conflict</td>
+            <td>you go first</td><td>Pedestrians and cyclists accept it: their claim follows within 3 s, 5.9 points above state-matched controls. Vehicles show no reply (+0.3).</td></tr>
           <tr><td><span class="mk mk-claim"></span>Claim</td><td>moves off or speeds up</td><td>I go first</td>
-            <td>Moving off settles standoffs: the first to move goes first in 49 of 59. Speeding up on approach makes the other yield less (−3.3 points).</td></tr>
-          <tr><td><span class="mk mk-drift"></span>Announcement</td><td>drifts sideways into a lane</td>
-            <td>I am coming in</td><td>After it: once the lane changer is in front, the follower brakes 0.20 m/s² harder than the follower left behind. During the drift its slowing stays at chance (4.0 %).</td></tr>
-          <tr><td><span class="mk mk-press"></span>Pressure</td><td>holds a very short headway</td>
-            <td>let me past</td><td>With the lane: in the fast lane, the leader starts moving right within 4 s 2.4 times as often as at a normal headway (7.3 % against 3.1 %).</td></tr>
+            <td>Moving off ends standoffs: the first to move passes first in 49 of 59. Speeding up on approach lowers the partner's yield rate by 3.3 points; a commit, holding speed past the comfortable stopping point, draws a yield (see <a href="#game">Game</a>).</td></tr>
+          <tr><td><span class="mk mk-drift"></span>Drift onset</td><td>drifts sideways toward the target lane</td>
+            <td>I am coming in</td><td>Answered only afterwards: during the drift the follower's slowing stays at its control rate (4.0 %); once the lane changer is in front, the follower brakes 0.20 m/s² harder than the follower left behind.</td></tr>
+          <tr><td><span class="mk mk-press"></span>Headway pressure</td><td>holds a very short headway</td>
+            <td>let me past</td><td>With the lane: in the fast lane, the leader starts moving right within 4 s at an odds ratio of 2.6 against a normal headway.</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 class="title is-5 mech-h">Why this is an exchange</h3>
     <div class="content mech-points">
-      <p><strong>Messages are read.</strong> Replies follow cues more often than in pseudo-pairs, the same roles taken from other recordings.</p>
+      <p><strong>Acts are read.</strong> Replies follow acts at rates above state-matched control pairs, road users in the same role and state from other recordings.</p>
       <p><strong>Beliefs are revised.</strong> Who is expected to pass first changes during the approach, often
         more than once.</p>
-      <p><strong>Roles are complementary.</strong> Once the order is agreed, one party yields and the other goes;
-        both yielding at once is rarer than chance, and when squeezing past it is a third as common
-        (12.8 % against 36.2 %).</p>
-      <p><strong>Third parties join in.</strong> Both parties moving off at once exceeds chance by 4.4 points, as much as a reply to a yield: signals and other road users trigger joint moves. The common-cause check counts them apart from replies.</p>
+      <p><strong>Roles are complementary.</strong> Once the order is agreed, one party yields and the other claims;
+        mutual yielding falls 3.8 points below the control rate, and where road users squeeze past on narrow
+        streets it falls to about a third of it.</p>
+      <p><strong>Third parties join in.</strong> Both parties moving off at once exceeds the control rate by 4.4 points, as much as a reply to a yield: signals and other road users trigger joint moves. The common-cause check counts them apart from replies.</p>
       <p class="mech-plan">For a planner: its own motion is read as a message, and the other's motion is evidence
-        to update on. A slow-down is an offer pedestrians and cyclists take; speeding up makes others yield less. Where the exchange breaks down, see <a href="#strong">strong interactions</a>.</p>
+        to update on. A yield is an offer pedestrians and cyclists accept; speeding up makes others yield less; a commit settles the order. Where the exchange breaks down, see <a href="#strong">strong interactions</a>.</p>
     </div>
   </div>
 </section>
@@ -191,30 +194,29 @@
 <section class="section hero is-light" id="findings">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">What motion reveals</h2>
-    <p class="section-lede">Each card pairs an observation, measured beyond chance, with what it implies for how a
-      human driver plans and decides.</p>
+    <p class="section-lede">Each card pairs an observation, measured against state-matched control pairs, with what
+      it implies for how a human driver plans and decides.</p>
     <div class="finding-list">
       <div class="finding">
         <p class="tag-line">Commitment</p>
         <h3>One takes the passive role, the other the active one</h3>
-        <p>Simultaneous yielding: 7.2 % of real pairs against 11.0 % of pseudo-pairs; when squeezing past on narrow
-          streets, 12.8 % against 36.2 %.</p>
+        <p>Mutual yielding runs 3.8 points below the control rate, and 23 points below it when road users squeeze
+          past on narrow streets.</p>
         <p class="planning">Drivers settle the passing order early and keep it legible. Two parties yielding at once
           is the failure that coordination avoids.</p>
       </div>
       <div class="finding">
         <p class="tag-line">Intent read</p>
         <h3>Pedestrians and cyclists answer a yield</h3>
-        <p>After a vehicle slows, the pedestrian or cyclist sets off within 3 s more often than chance
-          (+5.9 percentage points). Vehicles receiving the same cue keep their course (+0.3).</p>
+        <p>A vehicle's yield raises the probability that the pedestrian or cyclist claims within 3 s by 5.9 percentage
+          points over state-matched controls. Vehicles receiving a yield show no reply (+0.3).</p>
         <p class="planning">Deceleration is a message vulnerable road users act on. Between vehicles the decision
-          rests on priority rules, arrival order or cues outside speed, such as position and indicators.</p>
+          rests on priority rules, arrival order or channels outside speed, such as position and indicators.</p>
       </div>
       <div class="finding">
         <p class="tag-line">Assertion</p>
         <h3>Speeding up makes the other yield less</h3>
-        <p>After the first road user accelerates, the other yields less often than chance
-          (−3.3 points).</p>
+        <p>A claim by the first road user lowers the partner's yield rate by 3.3 points against controls.</p>
         <p class="planning">Others meet an aggressive approach by holding their ground.</p>
       </div>
       <div class="finding">
@@ -233,22 +235,22 @@
       <div class="finding">
         <p class="tag-line">Shared triggers</p>
         <h3>Many joint moves have a common cause</h3>
-        <p>Both parties moving off within the same moment exceeds chance by 4.4 points (9.0 at the signalised
-          junction), about as much as a reply to a yield.</p>
+        <p>Both parties moving off within the same moment exceeds the control rate by 4.4 points (9.0 at the
+          signalised junction), about as much as a reply to a yield.</p>
         <p class="planning">Decisions couple through signals and third parties: each pair negotiates inside a wider scene.</p>
       </div>
       <div class="finding">
         <p class="tag-line">Lane change</p>
         <h3>The lane changer decides; the follower adapts</h3>
-        <p>Once the lane changer is in front, the target-lane follower decelerates 0.20 m/s² more than the follower left behind. During the sideways drift its slowing stays at chance level (4.0 % against 4.0 %).</p>
+        <p>Once the lane changer is in front, the target-lane follower decelerates 0.20 m/s² more than the follower left behind. During the sideways drift its slowing stays at the control rate (4.0 %).</p>
         <p class="planning">Changing lanes is a commitment made by accepting a gap; the target lane responds after the cut-in.</p>
       </div>
       <div class="finding">
         <p class="tag-line">Pressure</p>
         <h3>Pressed from behind, the leader gives up the lane</h3>
-        <p>In the fast lane, a leader followed under 0.4 s starts moving right within the next 4 s in 7.3 % of
-          seconds, against 3.1 % at 1.5–3 s headway (odds ratio 2.6, 95 % CI 2.2–3.2), adjusted for speed,
-          closing speed, room in the right lane and the leader's own headway. The rate rises step by step as the
+        <p>In the fast lane, a leader followed under 0.4 s starts moving right within the next 4 s at an odds ratio
+          of 2.6 (95 % CI 2.2–3.2) against a 1.5–3 s headway, adjusted for speed, closing speed, room in the
+          right lane and the leader's own headway. The rate rises step by step as the
           headway shrinks. Speeding up and moving left from a middle lane stay flat (odds ratios 1.0 and 0.8).</p>
         <p class="planning">Headway is a message too. A close follower is read as wanting the lane, and the
           leader answers by moving over.</p>
@@ -265,21 +267,23 @@
 
     <div class="figure-block">
       <img src="static/figures/bi_urban_patterns.png" loading="lazy" width="2392" height="743"
-           alt="Bar charts of negotiation patterns in real pairs and pseudo-pairs, with differences and who yields">
+           alt="Bar charts of negotiation patterns in interacting pairs and state-matched control pairs, with differences and who yields">
       <p class="caption"><strong>Urban patterns.</strong> (a) Share of each pattern before the first passage,
-        real against pseudo-pairs; (b) the difference with 95 % intervals; (c) who yields, by road-user pair.</p>
+        interacting pairs against state-matched control pairs; (b) the difference with 95 % intervals; (c) who
+        yields, by road-user pair.</p>
     </div>
     <div class="figure-block">
-      <img src="static/figures/bi_urban_cues.png" loading="lazy" width="2137" height="816"
-           alt="Charts of replies to speed cues by sender and receiver type and by dataset">
-      <p class="caption"><strong>Replies to cues.</strong> How often a yield is answered by a start within
-        0.3–3 s, beyond chance, by sender and receiver and by dataset, beside moves of the same type.</p>
+      <img src="static/figures/bi_urban_cues.png" loading="lazy" width="2160" height="816"
+           alt="Charts of replies to yields and claims by sender and receiver type">
+      <p class="caption"><strong>Replies to acts.</strong> How often a yield is answered by a claim within
+        0.3–3 s, as the difference from state-matched controls, by sender and receiver, beside acts of the same
+        type (the common-cause check).</p>
     </div>
     <div class="figure-block">
-      <img src="static/figures/bi_highway.png" loading="lazy" width="1835" height="776"
+      <img src="static/figures/bi_highway.png" loading="lazy" width="1834" height="776"
            alt="Charts of follower timing and responses around highway lane changes">
-      <p class="caption"><strong>Lane changes.</strong> When the target-lane follower first slows, real against
-        pseudo-followers, and its response relative to the original-lane follower.</p>
+      <p class="caption"><strong>Lane changes.</strong> When the target-lane follower first slows, observed against
+        state-matched control followers, and its response relative to the original-lane follower.</p>
     </div>
     <div class="figure-block">
       <img src="static/figures/tt_pressure.png" loading="lazy" width="1833" height="758"
@@ -302,7 +306,7 @@
 
 <section class="section" id="game">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Claiming and giving road right, as a game</h2>
+    <h2 class="title is-3 has-text-centered">Claiming and yielding the right of way, as a game</h2>
     <p class="section-lede">The prize is passing first. Each game structure predicts something the data can check:
       who wins, how long a stall lasts, what a signal buys. The tests use 3,063 encounters in which both passing
       orders were still open (left turns, roundabout entries, motorway merges) and 64 urban standoffs.</p>
@@ -339,7 +343,7 @@
           <tr><td>Level-k reasoning</td><td>Each reasons one or two steps about the other.</td>
             <td>Collapses to one step at left turns and roundabouts; overfits merges.</td></tr>
           <tr><td>Signalling</td><td>An early costly signal reveals urgency, and the sender wins.</td>
-            <td>Early claims and gives point to the winner in all three settings; with the state known they add no
+            <td>Early claims and yields point to the winner in all three settings; with the state known they add no
               prediction.</td></tr>
           <tr><td>Traffic state</td><td>Arrival order, distance, delay at stake and priority, with no strategy.</td>
             <td><strong>Best.</strong> At roundabouts it beats the five strategic structures; at left turns and merges,
@@ -379,10 +383,10 @@
   <div class="container is-max-desktop exchanges">
     <h2 class="title is-3 has-text-centered">Exchanges, frame by frame</h2>
     <p class="section-lede">Each strip freezes one encounter at five numbered moments and draws its exchange as a
-      graph. Nodes are road users, coloured by class. An arrow is a speed cue sent to the conflict partner: slowing
-      offers the way, speeding up or moving off takes it. Solid arrows were answered by the partner's opposite cue
-      within 0.3–3 s; dashed ones stand unanswered. Below, the same messages run along each road user's speed; on the right,
-      the whole exchange as one graph. The pseudo-pair tests above give the rate behind each pattern. The strong interactions are drawn the same way in their section. Select a strip to open it at
+      graph. Nodes are road users, coloured by class. An arrow is an act sent to the conflict partner: a yield
+      offers the way, a claim (speeding up or moving off) takes it. Solid arrows were answered by the partner's
+      complementary act within 0.3–3 s; dashed ones stand unanswered. Below, the same messages run along each road user's speed; on the right,
+      the whole exchange as one graph. The control comparisons above give the rate behind each pattern. The strong interactions are drawn the same way in their section. Select a strip to open it at
       full size.</p>
 
     <div class="storyboard">
@@ -396,7 +400,7 @@
     <div class="storyboard">
       <h3 class="title is-5">Contest</h3>
       <a href="static/figures/storyboard-roundabout-flips.png"><img src="static/figures/storyboard-roundabout-flips.png" loading="lazy" width="2112" height="619"
-           alt="Storyboard: a car and a truck at a roundabout both move off; no cue is answered and the truck goes first"></a>
+           alt="Storyboard: a car and a truck at a roundabout both move off; no act is answered and the truck goes first"></a>
       <p class="caption">rounD. Four messages, none answered. The car slows, then speeds up; the standing truck
         moves off 1.6 s after it; the car eases off just before the truck passes. Whoever keeps going settles the order.</p>
     </div>
@@ -421,9 +425,9 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Replays</h2>
     <p class="section-lede">Recorded trajectories at real speed, each cropped to one encounter. A and B are
-      outlined; tags show the cues defined above (<b>slows</b>, <b>goes</b>) and standing (<b>waits</b>); the
+      outlined; tags show the acts defined above (<b>yields</b>, <b>claims</b>) and standing (<b>stands</b>); the
       diamond is the conflict point; t counts from the first passage, or from the moment A crosses into the target
-      lane. Footprints are smoothed over half a second for display. Under each replay, the exchange graph builds up as it plays: an edge appears dashed when a cue is sent and turns solid, with its lag, when the partner answers; the last frame matches the storyboard graph.</p>
+      lane. Footprints are smoothed over half a second for display. Under each replay, the exchange graph builds up as it plays: an edge appears dashed when an act is sent and turns solid, with its lag, when the partner answers; the last frame matches the storyboard graph.</p>
 
     <h3 class="title is-4 group-title">Yielding and replies</h3>
     <div class="columns is-multiline">
@@ -493,7 +497,7 @@
         <img class="replay" src="static/media/lane-change-opening.webp" loading="lazy" width="640" height="709"
              alt="Replay on a motorway section: a follower slows before a car changes lanes in front of it">
         <h4>Slowing before the drift</h4>
-        <p>exiD. B slows 1 s before A begins to drift, then A moves in 0.97 s ahead. B was 7 m/s faster and closing; early slowing like this occurs at its pseudo-pair rate (4.3 % against 4.2 %).</p>
+        <p>exiD. B slows 1 s before A begins to drift, then A moves in 0.97 s ahead. B was 7 m/s faster and closing; early slowing like this is no more frequent than among state-matched controls (4.3 %).</p>
       </div>
     </div>
   </div>
@@ -587,7 +591,7 @@
       <a href="static/figures/storyboard-tailgating.png"><img src="static/figures/storyboard-tailgating.png" loading="lazy" width="2112" height="600"
            alt="Storyboard: a car follows 0.2 s behind another; the leader drifts to the right lane and the follower speeds up"></a>
       <p class="caption">highD. For 8 s at about 110 km/h, A holds about 0.2 s behind B. B drifts into the right
-        lane; A speeds up 1.6 s after the drift begins, before B has crossed the lane line. Across highD, fast-lane leaders followed this closely move over 2.4 times as often as at a normal headway.</p>
+        lane; A speeds up 1.6 s after the drift begins, before B has crossed the lane line. Across highD, fast-lane leaders followed this closely move over at an odds ratio of 2.6 against a normal headway.</p>
     </div>
   </div>
 </section>
@@ -598,23 +602,25 @@
     <p class="section-lede">The opening questions, answered from the drone data.</p>
     <div class="content answers">
       <h3>Do road users respond to the ego, in cluttered streets and on highways?</h3>
-      <p>Yes, through a few channels. In streets the roles split, one yielding and one going, more cleanly than
-        chance; pedestrians and cyclists take a vehicle's slow-down as an offer (+5.9 points); a committed
+      <p>Yes, through a few channels. In streets the roles split, one yielding and one claiming, more cleanly than
+        among state-matched controls; pedestrians and cyclists accept a vehicle's yield (+5.9 points); a committed
         left-turner or merger makes the partner give way. On highways the follower adapts once the lane changer is
         in front, a close follower makes the fast-lane leader move over (odds ratio 2.6), merging lags move aside at
-        short headways, and congested merges alternate like a zipper (0.60 against 0.47 at random). Claims below
-        commitment, sideways drift and gives draw no measurable reply.</p>
+        short headways, and congested merges alternate like a zipper (zipper index 0.39, on a scale from random order at 0 to full
+        alternation at 1). Claims below commitment,
+        drift onsets and yields draw no measurable reply.</p>
       <h3>What more can the drone view log?</h3>
       <p>The passing order as a state (open, settled, contested); each road user's commitment, whether it can still
-        stop comfortably; messages as deviations from a free pass (claim, probe, commit, give, offer, drift);
+        stop comfortably; communicative acts as deviations from the conflict-free reference (claim, probe, commit,
+        yield, courtesy yield, drift onset);
         exchange sequences and their turns; how uncertain the order is over time; stall durations with the queue
         behind; merge alternation; and the time each pattern costs. Gaze, gestures, indicators and brake lights lie
         outside it.</p>
       <h3>Is intent exchanged and belief updated?</h3>
       <p>Intent travels as motion and is read. The expected order reverses during the approach in 32 % of
-        encounters, and the more turns an exchange takes, the more often it overturns the default: at roundabouts
-        15 %, 37 % and 44 % for zero, one and two or more turns, with arrival closeness held equal. Exchanges are
-        short: no message or a single turn covers 80–98 % of encounters. An observer reading only the motion state
+        encounters, and the more turns an exchange takes, the more often it overturns the kinematic default: at
+        roundabouts it rises from 15 % with no turn to 44 % with two or more, with arrival closeness held equal.
+        Exchanges are short: no act or a single turn covers 80–98 % of encounters. An observer reading only the motion state
         predicts the order as well as one also given the message history, because the messages are part of the
         state.</p>
       <h3>How does negotiation keep a bottleneck from forming?</h3>
@@ -648,9 +654,10 @@
     <div class="content">
       <ul>
         <li>Intent and belief are read from motion; gaze, gestures, indicators and lights lie outside the data.</li>
-        <li>Positions are the providers' smoothed tracks; cue timing carries their filtering.</li>
+        <li>Positions are the providers' smoothed tracks; act timing carries their filtering.</li>
         <li>Paths are taken as driven, so the negotiation is over timing; sideways yielding enters through narrow-street encounters.</li>
-        <li>Effects are measured as the excess over pseudo-pairs; signal phases lie outside the data.</li>
+        <li>Effects are measured against state-matched control pairs: road users in the same role and state,
+          taken from other recordings, who never met. Signal phases lie outside the data.</li>
         <li>The pressure result is adjusted for speed, closing speed, room in the right lane and the leader's own headway. It holds for moves that start 3–7 s later (odds ratio 1.9, 95 % CI 1.4–2.5), beyond the usual lead of an indicator, and peaks just after the follower closes in (1.7 after four seconds of pressure).</li>
         <li>The congested tight-gap effect rests on about 300 lane changes, mostly from AD4CHE, one of several subgroups examined.</li>
         <li>The standoff tests rest on 64 standoffs, 57 of them in the Flemish school streets; the queue behind is known for both road users in 42.</li>
