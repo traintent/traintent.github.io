@@ -46,7 +46,7 @@
            alt="Replay at a German intersection: a car slows behind a stopped car while a waiting pedestrian crosses; a panel below tracks the right of way, the acts, the motion onsets and the speeds">
       <p class="caption">A German intersection. The car B slows behind a stopped car and stands; the waiting
         pedestrian A sets off and crosses first. The panel keeps the layers apart: the right of way is open, then
-        settled for A 2.5 s before it crosses; motion onsets have their own row; and no right-of-way act is
+        settled for A 2.6 s before it crosses; motion onsets have their own row; and no right-of-way act is
         detectable. The car's slowing and the pedestrian's start read as an offer and its acceptance, and the data
         do not tell that reading apart from a car stopping behind its leader.</p>
     </div>
@@ -489,16 +489,16 @@
            alt="Storyboard: the car slows behind a stopped car, the waiting pedestrian sets off and crosses, and the car moves on"></a>
       <p class="caption">inD, the replay at the top. The car slows 5.2 s before the pedestrian crosses, behind a car
         that has stopped; 0.8 s later the pedestrian sets off from the kerb. The order is open, then settled for the
-        pedestrian 2.5 s before it crosses, and no right-of-way act is detectable: neither onset has a reference to
+        pedestrian 2.6 s before it crosses, and no right-of-way act is detectable: neither onset has a reference to
         deviate from.</p>
     </div>
     <div class="storyboard">
-      <h3 class="title is-5">A claim below threshold</h3>
+      <h3 class="title is-5">Settled by position</h3>
       <a href="static/figures/storyboard-roundabout-flips.png"><img src="static/figures/storyboard-roundabout-flips.png" loading="lazy" width="2112" height="619"
            alt="Storyboard: a car and a truck at a roundabout both move off; the truck's start settles the order and the truck goes first"></a>
-      <p class="caption">rounD. The car slows, then speeds up; the standing truck moves off 1.6 s after it. The
-        truck's start is the one move that changes the order: a claim, below the detection threshold, and from then
-        on the truck goes first. The car eases off just before the truck passes.</p>
+      <p class="caption">rounD. The car slows, then speeds up. The waiting truck edges its front into the car's
+        path 4.6 s before it passes, which settles the order for the truck; it moves off 1.6 s after the car. Neither
+        start changes the order; the car eases off just before the truck passes.</p>
     </div>
     <div class="storyboard">
       <h3 class="title is-5">Deadlock, broken from rest</h3>
@@ -534,20 +534,20 @@
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
         <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="730"
-             alt="Replay in a school zone: a cyclist eases off, a car stops with its front in the shared zone, and the cyclist squeezes past">
+             alt="Replay in a school zone: a cyclist eases off, a car stops just short of the cyclist's path, and the cyclist squeezes past">
         <h4>Squeezing past a stopped car</h4>
-        <p>varieD. The cyclist A eases off; the car B slows to a stop with its front in the shared zone, and 0.8 s
-          later the cyclist picks up speed and squeezes past, 2.6 s ahead of the car. The panel settles the order for
-          B: the model counts entry into the zone, and on a street this narrow that misreads a car stopped inside it.
-          None of the onsets has a reference to deviate from.</p>
+        <p>varieD. The cyclist A eases off; the car B slows to a stop just short of the cyclist's path, and 0.8 s
+          later the cyclist picks up speed and squeezes past, 2.6 s ahead of the car. The order is open, then settled
+          for the cyclist 1.7 s before it passes. Its easing makes car-first feasible for a moment, a give below the
+          detection threshold; the car's stop has no reference to deviate from.</p>
       </div>
       <div class="column is-half replay-card">
         <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="730"
              alt="Replay at a signalised intersection: one car slows and a waiting car moves off">
         <h4>Moving off at a signal</h4>
-        <p>SinD. B slows; 0.4 s later the waiting car A moves off and crosses 1.7 s ahead of B. A's start claims the
-          right of way below the detection threshold, and a green light can trigger both moves. SinD has no
-          orthophoto; the grey underlay is every track of the recording.</p>
+        <p>SinD. B slows; 0.4 s later the waiting car A moves off and crosses 1.7 s ahead of B. A waits with its
+          front in B's path, so the order is A's from the start and its start is motion only; a green light can
+          trigger both moves. SinD has no orthophoto; the grey underlay is every track of the recording.</p>
       </div>
     </div>
 
@@ -564,15 +564,15 @@
         <img class="replay" src="static/media/roundabout-flips.webp" loading="lazy" width="640" height="730"
              alt="Replay at a roundabout: a truck and a car both start, then the car backs off">
         <h4>Two starts, one winner</h4>
-        <p>rounD. The truck A waits; the car B speeds up first. 1.6 s later the truck moves off too, a claim below
-          the detection threshold that settles the order for the truck; the car eases off and passes 3.7 s
-          behind.</p>
+        <p>rounD. The car B speeds up first. The waiting truck A edges its front into the car's path 4.6 s
+          before it passes, which settles the order for the truck; it moves off 1.6 s after the car, and the car
+          eases off, passing 3.7 s behind.</p>
       </div>
       <div class="column is-half replay-card">
         <img class="replay" src="static/media/order-flips.webp" loading="lazy" width="640" height="730"
              alt="Replay at an intersection: two cars slow for six seconds before one goes">
         <h4>Hesitation with the order settled</h4>
-        <p>inD. Both slow for 6 s. A has crept into the shared zone and stands there, so only A-first stays feasible
+        <p>inD. Both slow for 6 s. A has crept into B's path and stands there, so only A-first stays feasible
           throughout; B, creeping at 1 m/s, passes 4 s after A. The delay is hesitation, with no open order to
           negotiate.</p>
       </div>
@@ -634,8 +634,7 @@
              alt="Replay on a campus street: a car crosses just behind a walking pedestrian">
         <h4>0.2 s behind a pedestrian</h4>
         <p>uniD. A car at 10.7 m/s crosses the pedestrian's path 0.2 s after the pedestrian. Both hold their
-          speed; the order passes through a contest, where neither order is comfortably feasible, and the car's only
-          act is a claim below the threshold.</p>
+          speed; the order settles for the pedestrian 2.9 s before it passes, with no right-of-way act.</p>
       </div>
       <div class="column is-half replay-card">
         <img class="replay" src="static/media/forced-stop.webp" loading="lazy" width="640" height="730"
@@ -681,9 +680,9 @@
       <h3 class="title is-5">No exchange</h3>
       <a href="static/figures/storyboard-near-miss-ped.png"><img src="static/figures/storyboard-near-miss-ped.png" loading="lazy" width="2112" height="619"
            alt="Storyboard: a pedestrian and a car approach without changing speed; the car crosses 0.2 s behind the pedestrian"></a>
-      <p class="caption">uniD. Neither changes speed noticeably. The order passes through a contest, where neither
-        order is comfortably feasible, and settles for the pedestrian; the car's claim stays below the threshold and
-        it crosses 0.2 s behind. Arrival sets the order.</p>
+      <p class="caption">uniD. Neither changes speed noticeably, and no right-of-way act appears. The order is open,
+        then settled for the pedestrian 2.9 s before it passes; the car crosses 0.2 s behind. Arrival sets the
+        order.</p>
     </div>
     <div class="storyboard">
       <h3 class="title is-5">A claim, enforced</h3>
@@ -794,9 +793,9 @@
           when a leader is within 3 s. At standstill there is no reference, which leaves 28–36 % of urban
           settlements unattributed; deviations below 0.7–2.5 m/s within 1 s stay inside no-conflict variability.</li>
         <li>The right-of-way model is longitudinal: lateral offset, creeping and stop position lie outside it.</li>
-        <li>The passing order counts from entry into the shared zone. On narrow streets, where paths run nearly
-          parallel, a road user that stops with its front inside the zone counts as first; the replay of the cyclist
-          squeezing past a stopped car shows this.</li>
+        <li>In the replays, a road user is in the shared zone while its footprint overlaps the strip its partner's
+          path sweeps, so one waiting with its front in that strip holds the order until it moves. The statistics on
+          left turns, roundabouts and merges use a fixed zone around the conflict point.</li>
         <li>Motion-layer results (cards, replies, figures in that section) count onsets of any cause. The commitment
           reply rests on 61 left-turn and 25 merge commits, measured with the earlier free-flow reference.</li>
       </ul>
