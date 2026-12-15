@@ -88,3 +88,16 @@ img.replay { display: block; width: 100%; height: auto; border-radius: 10px; bac
   .game-table td, .game-table th { padding: 0.4em 0.45em; }
   .game-table td:first-child { min-width: 5.5rem; }
 }
+
+/* 15 Dec: right of way apart from motion */
+.unveil-table { font-size: 0.92rem; }
+.unveil-table td:first-child { font-weight: 600; min-width: 11rem; }
+.unveil-table td:last-child { white-space: nowrap; font-weight: 700; }
+.str-strong { color: #00785a; }
+.str-mod { color: #8a6d00; }
+.str-none { color: #b34700; }
+.unveil-answer { max-width: 46rem; margin: 1.5rem auto 0; }
+.unveil-answer p { font-size: 0.97rem; }
+.mk-give { background: #009E73; }
+.mk-take { background: #D55E00; }
+.mk-commit { background: #1f2a36; }
