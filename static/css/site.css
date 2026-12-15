@@ -101,3 +101,20 @@ img.replay { display: block; width: 100%; height: auto; border-radius: 10px; bac
 .mk-give { background: #009E73; }
 .mk-take { background: #D55E00; }
 .mk-commit { background: #1f2a36; }
+.problem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+@media (max-width: 768px) { .problem-grid { grid-template-columns: 1fr; } }
+.problem-card { background: var(--background-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem 1.15rem; }
+.problem-card .tag-line { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #0072B2; font-weight: 700; margin-bottom: 0.35rem; }
+.problem-card p { font-size: 0.95rem; }
+.proto-figure svg { background: #ffffff; border-radius: 12px; }
+.proto .bt { font-size: 15.5px; font-weight: 700; text-anchor: middle; fill: #1f2a36; }
+.proto .bt2 { font-size: 14.5px; font-weight: 700; text-anchor: middle; fill: #1f2a36; }
+.proto .bs { font-size: 13px; text-anchor: middle; fill: #5b6773; }
+.proto .lab { font-size: 14px; text-anchor: middle; fill: #1f2a36; }
+.proto .lab2 { font-size: 13.5px; text-anchor: middle; fill: #5b6773; font-style: italic; }
+.proto .ar { stroke: #8795a3; stroke-width: 1.6; fill: none; }
+.proto .ar.dash { stroke-dasharray: 5 4; }
+.proto .ar.act { stroke: #1f2a36; stroke-width: 2; }
+.proto .give { fill: #00785a; font-weight: 700; }
+.proto .claim { fill: #b34700; font-weight: 700; }
+.mech .state.contest { fill: #f8edf3; stroke: #d9a6c4; }

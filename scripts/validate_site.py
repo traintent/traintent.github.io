@@ -62,7 +62,7 @@ def validate() -> None:
     assert "{{" not in html, "unresolved placeholder"
     p = Page()
     p.feed(html)
-    for target in ("mechanism", "findings", "exchanges", "replays", "strong", "scope", "credits"):
+    for target in ("problem", "unveil", "findings", "exchanges", "replays", "strong", "scope", "credits"):
         assert target in p.ids, f"missing section: #{target}"
     for f in p.local:
         assert (ROOT / f).is_file(), f"missing file: {f}"

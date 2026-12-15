@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reading Traffic Intent from Above</title>
-  <meta name="description" content="Case study on nine drone trajectory datasets: what road users exchange about the right of way, measured apart from slowing, speeding up and car-following.">
+  <meta name="description" content="Case study on nine drone trajectory datasets: what road users exchange about the right of way, how they perceive it, how a drone view reads it, and the protocol they follow.">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Reading Traffic Intent from Above">
-  <meta property="og:description" content="What drone trajectories reveal about giving and claiming the right of way, apart from ordinary motion.">
+  <meta property="og:description" content="What road users exchange about the right of way, and the protocol drone trajectories reveal.">
   <meta property="og:image" content="static/images/preview.png">
   <link rel="icon" type="image/png" href="static/images/favicon.png">
   <link rel="stylesheet" href="static/css/bulma.min.css">
@@ -21,19 +21,18 @@
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
       <h1 class="title is-1 publication-title">Reading Traffic Intent from Above</h1>
-      <p class="subtitle is-5 lede">What road users exchange about the right of way, and how much of it stands out from
-        slowing, speeding up and car-following</p>
+      <p class="subtitle is-5 lede">What road users exchange about the right of way, and how a drone view reads it</p>
       <p class="kicker">Case study · preliminary analysis · nine drone datasets</p>
       <div class="publication-links">
+        <a class="button is-normal is-rounded is-dark" href="#problem">Problem</a>
         <a class="button is-normal is-rounded is-dark" href="#unveil">Unveiled</a>
-        <a class="button is-normal is-rounded is-dark" href="#mechanism">Layers</a>
-        <a class="button is-normal is-rounded is-dark" href="#findings">Motion</a>
-        <a class="button is-normal is-rounded is-dark" href="#game">Game check</a>
         <a class="button is-normal is-rounded is-dark" href="#exchanges">Exchanges</a>
         <a class="button is-normal is-rounded is-dark" href="#replays">Replays</a>
         <a class="button is-normal is-rounded is-dark" href="#strong">Strong interactions</a>
+        <a class="button is-normal is-rounded is-dark" href="#findings">Motion</a>
+        <a class="button is-normal is-rounded is-dark" href="#game">Game check</a>
         <a class="button is-normal is-rounded is-dark" href="#answers">Answers</a>
-        <a class="button is-normal is-rounded is-dark" href="#scope">Scope</a>
+        <a class="button is-normal is-rounded is-dark" href="#scope">Data and scope</a>
       </div>
     </div>
   </div>
@@ -42,50 +41,127 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <img class="replay" src="static/media/front.webp" width="640" height="730"
-           alt="Replay at a German intersection: a car slows behind a stopped car while a waiting pedestrian crosses; a panel below tracks the right of way, the acts, the motion onsets and the speeds">
-      <p class="caption">A German intersection. The car B slows behind a stopped car and stands; the waiting
-        pedestrian A sets off and crosses first. The panel keeps the layers apart: the right of way is open, then
-        settled for A 2.6 s before it crosses; motion onsets have their own row; and no right-of-way act is
-        detectable. The car's slowing and the pedestrian's start read as an offer and its acceptance, and the data
-        do not tell that reading apart from a car stopping behind its leader.</p>
+      <img class="replay" src="static/media/front.webp" width="640" height="765"
+           alt="Replay at a German intersection: a car slows behind a stopped car while a waiting pedestrian sets off and crosses; below, the right-of-way strip and the exchange graph">
+      <p class="caption">inD. The car B slows behind a stopped car; 0.8 s later the waiting pedestrian A sets off and
+        crosses first. The graph records the slowing and its reply; the strip above it shows the right of way open,
+        then settled for A 2.6 s before it crosses, with no right-of-way act.</p>
     </div>
+  </div>
+</section>
+
+<section class="section hero is-light" id="problem">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">The problem</h2>
+    <p class="section-lede">Two road users approach a shared zone, and one passes first. What passes between them,
+      and how can it be read from above?</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <p class="tag-line">1 · What is exchanged</p>
+        <p><strong>The passing order.</strong> Each road user has an intent, the order it means to take, and a
+          belief, the order it expects. The order is <em>open</em> while both can still go first, <em>settled</em>
+          once one can no longer, and <em>contested</em> when neither order works without hard braking.</p>
+      </div>
+      <div class="problem-card">
+        <p class="tag-line">2 · How road users perceive it</p>
+        <p><strong>From each other's motion.</strong> Position, speed and their changes, and whether the other can
+          still stop comfortably. Pedestrians and cyclists answer a vehicle's slowing (+5.9 points over controls);
+          between vehicles there is no such reply (+0.3). Gaze, gestures and lights lie outside the drone view.</p>
+      </div>
+      <div class="problem-card">
+        <p class="tag-line">3 · How we read it from above</p>
+        <p><strong>In three layers.</strong> <em>Motion</em>: slows, speeds up, stands, of any cause.
+          <em>Deviation</em>: the difference from a no-partner reference, free flow at the place or car-following
+          behind the leader. <em>Right-of-way act</em>: a detectable deviation that changes which orders stay
+          feasible; it <em>gives</em> or <em>claims</em>. Replies are tested against state-matched control pairs.</p>
+      </div>
+      <div class="problem-card">
+        <p class="tag-line">4 · The protocol</p>
+        <p><strong>Default first; acts are the exception.</strong> Arrival, position and priority set the default,
+          and 58–94 % of orders settle with no act. Acts concentrate where the default is overturned (8–29 % of those
+          encounters, 1–5 % elsewhere): the second gives or the first claims. A commitment draws the partner's give;
+          otherwise vehicles show no handshake: a give draws no claim, a drift onset no gap.</p>
+      </div>
+    </div>
+
+    <figure class="model-figure proto-figure">
+      <svg viewBox="0 0 960 300" role="img" aria-labelledby="proto-title proto-desc">
+        <title id="proto-title">How the passing order settles</title>
+        <desc id="proto-desc">From the approach, the order is either settled at once or open. An open order mostly
+          settles with no act, by progress, position and priority; otherwise one act settles it, the second road user
+          giving or the first claiming. A standoff, both standing, ends when the side with the longer queue moves off;
+          a contest, where neither order is feasible without hard braking, also ends in a settled order. Then both
+          pass.</desc>
+        <defs>
+          <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#8795a3"/></marker>
+        </defs>
+        <g class="mech proto">
+          <rect x="10" y="104" width="110" height="44" rx="10" class="state"/>
+          <text x="65" y="131" class="bt">approach</text>
+          <rect x="170" y="98" width="130" height="56" rx="10" class="state"/>
+          <text x="235" y="121" class="bt">open</text>
+          <text x="235" y="141" class="bs">both orders feasible</text>
+          <rect x="650" y="98" width="140" height="56" rx="10" class="state agree"/>
+          <text x="720" y="121" class="bt">settled</text>
+          <text x="720" y="141" class="bs">one order left</text>
+          <rect x="850" y="104" width="100" height="44" rx="10" class="state"/>
+          <text x="900" y="131" class="bt">passed</text>
+          <rect x="330" y="186" width="280" height="44" rx="10" class="state"/>
+          <text x="470" y="204" class="bt2">standoff: both stand</text>
+          <text x="470" y="222" class="bs">the longer queue moves off first</text>
+          <rect x="330" y="244" width="280" height="44" rx="10" class="state contest"/>
+          <text x="470" y="262" class="bt2">contest</text>
+          <text x="470" y="280" class="bs">neither order feasible without hard braking</text>
+
+          <path d="M65,104 V48 H760 V95" class="ar dash" marker-end="url(#pa)"/>
+          <text x="412" y="40" class="lab2">settled on engagement, no act</text>
+          <line x1="120" y1="126" x2="167" y2="126" class="ar" marker-end="url(#pa)"/>
+          <line x1="300" y1="126" x2="647" y2="126" class="ar" marker-end="url(#pa)"/>
+          <text x="473" y="117" class="lab">no act: progress, position, priority</text>
+          <path d="M270,154 V170 H690 V157" class="ar act" marker-end="url(#pa)"/>
+          <text x="480" y="164" class="lab">one act: the second <tspan class="give">gives</tspan> or the first <tspan class="claim">claims</tspan></text>
+          <line x1="790" y1="126" x2="847" y2="126" class="ar" marker-end="url(#pa)"/>
+          <path d="M205,154 V266 H327" class="ar" marker-end="url(#pa)"/>
+          <path d="M205,208 H327" class="ar" marker-end="url(#pa)"/>
+          <path d="M610,208 H730 V157" class="ar" marker-end="url(#pa)"/>
+          <path d="M610,266 H770 V157" class="ar" marker-end="url(#pa)"/>
+        </g>
+      </svg>
+    </figure>
+    <p class="caption has-text-centered">How the passing order settles at left turns, roundabouts and merges: with
+      no act in 58–94 % of encounters, by a detectable act in 0–4 %.</p>
   </div>
 </section>
 
 <section class="section" id="unveil">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">What the data unveil</h2>
-    <p class="section-lede">Patterns extracted from the trajectories first, each with the support the data give it.
-      A <em>right-of-way act</em> is a deviation from what the road user would do without its conflict partner that
-      changes which passing orders remain feasible: it <em>gives</em> or <em>claims</em> the right of way. Slowing and
-      speeding up are motion, of any cause. The right-of-way model runs on SinD left turns (222 engaged encounters),
-      rounD entries (2,449) and exiD merges (11,499).</p>
+    <p class="section-lede">Extracted first, named afterwards, each with its support. Right-of-way model: SinD left
+      turns (222 engaged encounters), rounD entries (2,449), exiD merges (11,499).</p>
     <div class="table-container">
       <table class="table is-fullwidth unveil-table">
         <thead><tr><th>Pattern</th><th>Evidence</th><th>Support</th></tr></thead>
         <tbody>
-          <tr><td>Most passing orders need no act</td><td>58–94 % settle on engagement, by ordinary progress, or with
-            the second road user already standing; a detectable right-of-way act settles 0–4 %.</td>
+          <tr><td>Most orders settle with no act</td><td>58–94 % settle on engagement, by progress, or with one road
+            user standing; a detectable act settles 0–4 %.</td><td class="str-strong">strong</td></tr>
+          <tr><td>Slowing and speeding up are mostly not acts</td><td>2–19 % of slows and under 4 % of speed-ups give
+            or claim; the place or the leader explains most of the rest.</td><td class="str-strong">strong</td></tr>
+          <tr><td>Most acts show no slowing or speed-up</td><td>59–84 % of gives and 61–100 % of claims carry no
+            motion onset: holding speed where others slow claims, staying slow where others speed up gives.</td>
             <td class="str-strong">strong</td></tr>
-          <tr><td>Slowing and speeding up are mostly something else</td><td>2–19 % of slows and under 4 % of
-            speed-ups are right-of-way acts; the place or the leader explains most of the rest.</td>
+          <tr><td>Acts appear where the default is overturned</td><td>Encounters with an act, overturned against
+            kept: 17 vs 5 % at left turns, 8 vs 2 % at roundabouts, 29 vs 1 % at merges.</td>
             <td class="str-strong">strong</td></tr>
-          <tr><td>Most right-of-way acts show no slowing or speed-up</td><td>59–84 % of gives and 61–100 % of claims
-            carry no motion onset: holding speed where others slow claims, staying slow where others speed up
-            gives.</td><td class="str-strong">strong</td></tr>
-          <tr><td>Acts appear where the default is overturned</td><td>Encounters with an act, default order overturned
-            against kept: 17 vs 5 % at left turns, 8 vs 2 % at roundabouts, 29 vs 1 % at merges.</td>
+          <tr><td>Roles are fixed</td><td>At roundabouts, 87 of 95 gives come from the road user that passes second,
+            and all 69 claims from the one that passes first.</td>
             <td class="str-strong">strong</td></tr>
-          <tr><td>Roles are fixed</td><td>At roundabouts 87 of 95 gives come from the entering road user that passes
-            second, and all 69 claims from the one that passes first. At merges, main-lane drivers make 41 of 104
-            gives.</td><td class="str-strong">strong</td></tr>
-          <tr><td>Separable from car-following, at a cost</td><td>In a live conflict, detectable deviations run 2.2–5.0
-            times the no-conflict rate in free flow and 1.8–2.3 times behind a leader. Only changes of 0.7–2.5 m/s
-            within 1 s are detected.</td><td class="str-mod">moderate</td></tr>
-          <tr><td>A credible commitment draws a give</td><td>Holding speed through the comfortable stopping boundary
-            raises the partner's slowing within 3 s by 22 points at left turns and 16 at merges, against
-            state-matched controls.</td><td class="str-mod">moderate</td></tr>
+          <tr><td>Separable from car-following, at a cost</td><td>In a live conflict, detectable deviations run
+            2.2–5.0 times the no-conflict rate in free flow and 1.8–2.3 times behind a leader; only changes of
+            0.7–2.5 m/s within 1 s are detected.</td><td class="str-mod">moderate</td></tr>
+          <tr><td>A commitment draws a give</td><td>Holding speed past the comfortable stopping point: the partner
+            gives within 3 s 22 points more often at left turns and 16 at merges than state-matched controls.</td>
+            <td class="str-mod">moderate</td></tr>
           <tr><td>Queue pressure breaks standoffs; congested merges alternate</td><td>The road user with the longer
             queue behind breaks 20 of 24 standoffs; 19 of 20 congested merge lanes alternate more than a random
             order.</td><td class="str-mod">moderate</td></tr>
@@ -96,378 +172,27 @@
       </table>
     </div>
     <div class="content unveil-answer">
-      <p><strong>Can right-of-way acts be extracted apart from car-following?</strong> Yes, the large ones. A
-        no-partner reference predicts each road user's acceleration from the place (free flow, R² 0.40–0.61) or from
-        its leader (car-following, R² 0.48–0.57); what departs from it beyond the no-conflict spread and changes the
-        feasible order is an act. Behind a leader acts are fewer and harder to see: 4 of 33 at left turns, 2 of
-        164 at roundabouts, 76 of 183 at merges. Smaller changes stay inside ordinary variability, and a road user
-        at rest has no reference, which leaves 28–36 % of urban settlements unattributed.</p>
+      <p><strong>Can acts be extracted apart from car-following?</strong> Yes, the large ones. Behind a leader they
+        are fewer and harder to see (4 of 33 at left turns, 2 of 164 at roundabouts, 76 of 183 at merges), and a road
+        user at rest has no reference, which leaves 28–36 % of urban settlements unattributed.</p>
     </div>
     <div class="figure-block">
       <img src="static/figures/row_separable.png" loading="lazy" width="1864" height="703"
            alt="Bar charts: detectable deviations per 10 s in no-conflict driving and in live conflicts, in free flow and behind a leader, and the smallest detectable deviation per setting">
-      <p class="caption"><strong>Separability.</strong> (a) Detectable deviations per 10 s on frames with no
-        conflicting road user (the null), and during a live conflict in free flow and behind a leader; (b) the
-        smallest detectable deviation, in m/s within 1 s.</p>
+      <p class="caption"><strong>Separability.</strong> (a) Detectable deviations per 10 s without a conflicting road
+        user and in a live conflict, free and behind a leader; (b) the smallest detectable deviation.</p>
     </div>
     <div class="figure-block">
       <img src="static/figures/row_decomp.png" loading="lazy" width="2336" height="994"
            alt="Stacked bars: how every slowing and speed-up onset during a live conflict is classified, per setting">
       <p class="caption"><strong>Motion is mostly not right of way.</strong> Every slowing and speed-up onset while
-        both orders can still change: a right-of-way act, an effect on the order below the detection threshold, a
-        detectable deviation without effect on the order, explained by the leader, explained by the place, or
-        without a reference.</p>
+        the order can still change, by what explains it.</p>
     </div>
     <div class="figure-block">
       <img src="static/figures/row_settle.png" loading="lazy" width="1998" height="909"
            alt="Stacked bars of how the passing order settled per setting, and bars of how often a right-of-way act occurs when the default order is kept or overturned">
-      <p class="caption"><strong>Where acts settle the order.</strong> (a) How the passing order settled; (b) share of
-        encounters with a right-of-way act, where the default order at engagement is kept and where it is
-        overturned.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section hero is-light" id="question">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3 has-text-centered">The question</h2>
-        <div class="content has-text-justified">
-          <p>Road users settle who passes first by moving. The question is what information about the right of
-            way passes between them, and how much of it stands out from what each would do without the other. The
-            patterns are extracted from the trajectories first and named afterwards.</p>
-          <p>Three layers keep motion and right of way apart. <em>Motion</em>: slowing, speeding up and standing, of
-            any cause. <em>Deviation</em>: the difference from a no-partner reference, the acceleration a road user
-            shows at the same place with no conflict partner (free flow) or behind its leader (car-following).
-            <em>Right-of-way act</em>: a deviation that changes which passing orders remain feasible under
-            comfortable braking and acceleration. It <em>gives</em> the right of way when it removes the road user's
-            own first passage or opens the partner's, and <em>claims</em> it in the reverse case.</p>
-          <p>The material: 45,248 urban encounters (crossing, merging, squeezing past) and 7,537 highway lane changes
-            for the motion patterns, each measured against <em>state-matched control pairs</em>: road users in the
-            same role and situation, taken from other recordings, who never met. The right-of-way model runs where
-            every road user's leader is known: SinD left turns, rounD entries and exiD merges. Speeds are estimated
-            from past positions, as a road user perceives them.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="mechanism">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Motion, deviation, right of way</h2>
-    <p class="section-lede">A slowing or a speed-up counts as a right-of-way act only after three checks. Most
-      onsets stop earlier: the place or the leader explains them, or they change nothing about the order.</p>
-
-    <figure class="model-figure">
-      <svg viewBox="0 0 960 384" role="img" aria-labelledby="mech-title mech-desc">
-        <title id="mech-title">How a slowing or speed-up onset is classified</title>
-        <desc id="mech-desc">Four questions in turn: is a no-partner reference available; does the deviation change
-          the feasible passing order; is the deviation detectable; is the road user following a leader. Only a
-          detectable deviation that changes the feasible order counts as a right-of-way act, a give or a claim.</desc>
-        <defs>
-          <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#9aa6b2"/></marker>
-        </defs>
-        <g class="mech">
-          <text x="160" y="26" class="step">a slowing or speed-up onset</text>
-          <text x="160" y="46" class="sub">while both passing orders can still change</text>
-          <line x1="160" y1="56" x2="160" y2="78" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <rect x="30" y="82" width="260" height="40" rx="8" class="state"/>
-          <text x="160" y="107" class="st">no-partner reference available?</text>
-          <line x1="160" y1="122" x2="160" y2="160" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <text x="140" y="146" class="sub">yes</text>
-          <rect x="30" y="164" width="260" height="40" rx="8" class="state"/>
-          <text x="160" y="189" class="st">deviation changes the feasible order?</text>
-          <line x1="160" y1="204" x2="160" y2="242" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <text x="142" y="228" class="sub">no</text>
-          <rect x="30" y="246" width="260" height="40" rx="8" class="state"/>
-          <text x="160" y="271" class="st">detectable deviation?</text>
-          <line x1="160" y1="286" x2="160" y2="324" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <text x="142" y="310" class="sub">no</text>
-          <rect x="30" y="328" width="260" height="40" rx="8" class="state"/>
-          <text x="160" y="353" class="st">following a leader?</text>
-          <line x1="290" y1="102" x2="328" y2="102" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <line x1="290" y1="184" x2="328" y2="184" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <line x1="290" y1="266" x2="328" y2="266" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <line x1="290" y1="348" x2="328" y2="348" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#ah-g)"/>
-          <text x="336" y="107" class="note">no: <tspan font-style="italic">no reference</tspan> (standing, sparse place)</text>
-          <rect x="332" y="160" width="318" height="48" rx="8" class="state agree"/>
-          <text x="342" y="179" class="note">yes, detectable: <tspan font-weight="700" fill="#1f2a36">right-of-way act</tspan>, gives or claims</text>
-          <text x="342" y="198" class="note">yes, below θ: effect below the threshold</text>
-          <text x="336" y="271" class="note">yes: deviation with no effect on the order</text>
-          <text x="336" y="343" class="note">yes: explained by the leader (car-following)</text>
-          <text x="336" y="362" class="note">no: explained by the place (free flow)</text>
-          <text x="680" y="26" class="nh">Definitions</text>
-          <line x1="680" y1="38" x2="950" y2="38" stroke="#d5dce3"/>
-          <text x="680" y="74" class="note"><tspan x="680">Reference: what the road user does at</tspan><tspan x="680" dy="16">this place with no conflict partner (free</tspan><tspan x="680" dy="16">flow, R² 0.40–0.61) or behind its leader</tspan><tspan x="680" dy="16">(car-following, R² 0.48–0.57).</tspan></text>
-          <text x="680" y="160" class="note"><tspan x="680">Feasible order: passing first is still</tspan><tspan x="680" dy="16">possible with comfortable braking and</tspan><tspan x="680" dy="16">acceleration.</tspan></text>
-          <text x="680" y="232" class="note"><tspan x="680">Effect: the last 2 s replaced by the</tspan><tspan x="680" dy="16">reference; a give removes own-first or</tspan><tspan x="680" dy="16">opens partner-first, a claim the reverse.</tspan></text>
-          <text x="680" y="304" class="note"><tspan x="680">Detectable: the 1 s deviation exceeds θ</tspan><tspan x="680" dy="16">times its no-conflict spread, with at most</tspan><tspan x="680" dy="16">0.1 false detections per 10 s.</tspan></text>
-        </g>
-      </svg>
-    </figure>
-    <p class="caption has-text-centered">How each slowing or speed-up onset is classified. The shares per setting are
-      in the second chart of <a href="#unveil">What the data unveil</a>.</p>
-
-    <h3 class="title is-5 mech-h">What travels between road users</h3>
-    <div class="table-container">
-      <table class="table is-fullwidth msg-table">
-        <thead><tr><th>Channel</th><th>Observed as</th><th>Says</th><th>Evidence</th></tr></thead>
-        <tbody>
-          <tr><td><span class="mk mk-give"></span>Gives the right of way</td><td>a deviation from the no-partner
-            reference that removes its own first passage or opens the partner's</td><td>you go first</td>
-            <td>Made by the road user that passes second: 87 of 95 at roundabouts. 59–84 % of gives show no slowing
-              onset.</td></tr>
-          <tr><td><span class="mk mk-take"></span>Claims the right of way</td><td>a deviation that adds its own first
-            passage or closes the partner's</td><td>I go first</td>
-            <td>Made by the road user that passes first: all 69 at roundabouts. Holding speed where others slow is a
-              claim; under 4 % of speed-ups are one.</td></tr>
-          <tr><td><span class="mk mk-commit"></span>Commit</td><td>holds speed through the comfortable stopping
-            boundary</td><td>I can no longer stop</td>
-            <td>The partner slows within 3 s: +22 points at left turns, +16 at merges, against state-matched
-              controls.</td></tr>
-          <tr><td><span class="mk mk-drift"></span>Drift onset</td><td>drifts sideways toward the target lane</td>
-            <td>I am coming in</td><td>Answered only afterwards: during the drift the follower's slowing stays at its
-              control rate (4.0 %); once the lane changer is in front, the follower brakes 0.20 m/s² harder than the
-              follower left behind.</td></tr>
-          <tr><td><span class="mk mk-press"></span>Headway pressure</td><td>holds a very short headway</td>
-            <td>let me past</td><td>With the lane: in the fast lane, the leader starts moving right within 4 s at an
-              odds ratio of 2.6 against a normal headway.</td></tr>
-          <tr><td><span class="mk mk-offer"></span>Slowing, speeding up</td><td>a speed change of any cause</td>
-            <td>nothing by itself</td><td>2–19 % of slows and under 4 % of speed-ups give or claim; the place and the
-              leader explain most of the rest.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="title is-5 mech-h">What the layers show</h3>
-    <div class="content mech-points">
-      <p><strong>Motion is answered at the motion layer.</strong> When a vehicle slows, pedestrians and cyclists
-        speed up or set off within 3 s 5.9 points more often than state-matched controls; between vehicles there is
-        no such reply (+0.3). The reply answers the slowing whatever its cause; whether that slowing gave the right
-        of way is the separate question answered above.</p>
-      <p><strong>Roles are complementary.</strong> Both slowing at once falls 3.8 points below the control rate, and
-        to about a third of it where road users squeeze past on narrow streets. Right-of-way acts split the same
-        way: the road user that passes second gives, the one that passes first claims.</p>
-      <p><strong>Beliefs are revised.</strong> Who is expected to pass first changes during the approach, often more
-        than once.</p>
-      <p><strong>Third parties join in.</strong> Both parties moving off at once exceeds the control rate by 4.4
-        points, as much as a reply to a slowing: signals and other road users trigger joint moves. The common-cause
-        check counts them apart from replies.</p>
-      <p class="mech-plan">For a planner: read the order from arrival, position and priority; subtract the place and
-        the leader before reading a slowing as a give; where the default order is to be overturned, give or claim
-        with an early, clear deviation. Where the exchange breaks down, see <a href="#strong">strong
-        interactions</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="data">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Data</h2>
-    <div class="table-container">
-      <table class="table is-fullwidth is-narrow data-table">
-        <thead><tr><th>Dataset</th><th>Setting</th><th class="num">Recordings</th><th class="num">Analysed</th></tr></thead>
-        <tbody>
-          <tr><td>inD</td><td>German intersections</td><td class="num">33</td><td class="num">4,354 encounters</td></tr>
-          <tr><td>rounD</td><td>German roundabouts</td><td class="num">24</td><td class="num">12,692 encounters</td></tr>
-          <tr><td>uniD</td><td>Campus street with heavy foot traffic</td><td class="num">13</td><td class="num">4,106 encounters</td></tr>
-          <tr><td>hetroD</td><td>Mixed urban traffic</td><td class="num">2</td><td class="num">591 encounters</td></tr>
-          <tr><td>SinD</td><td>Signalised intersection, Tianjin</td><td class="num">23</td><td class="num">5,997 encounters</td></tr>
-          <tr><td>varieD</td><td>Flemish school zones, narrow streets</td><td class="num">21</td><td class="num">17,508 encounters</td></tr>
-          <tr><td>highD</td><td>German motorways</td><td class="num">60</td><td class="num">2,794 lane changes</td></tr>
-          <tr><td>exiD</td><td>Motorway entries and exits</td><td class="num">92</td><td class="num">3,659 lane changes</td></tr>
-          <tr><td>AD4CHE</td><td>Congested Chinese expressways</td><td class="num">66</td><td class="num">1,084 lane changes</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section hero is-light" id="findings">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Motion patterns against controls</h2>
-    <p class="section-lede">Each card measures motion onsets (slowing, speeding up, moving off) against state-matched
-      control pairs and says what it implies for planning. These are motion-layer results; the right-of-way layer
-      above shows how few of these onsets change the order.</p>
-    <div class="finding-list">
-      <div class="finding">
-        <p class="tag-line">Complementary roles</p>
-        <h3>One slows, the other keeps going</h3>
-        <p>Both slowing at once runs 3.8 points below the control rate, and 23 points below it when road users
-          squeeze past on narrow streets.</p>
-        <p class="planning">Drivers settle the passing order early and keep it legible. Both slowing at once is the
-          failure that coordination avoids.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Reply</p>
-        <h3>Pedestrians and cyclists answer a vehicle's slowing</h3>
-        <p>When a vehicle slows, the pedestrian or cyclist speeds up or sets off within 3 s 5.9 percentage points
-          more often than state-matched controls. Vehicles show no such reply (+0.3).</p>
-        <p class="planning">Vulnerable road users act on deceleration. Between vehicles the order rests on priority,
-          arrival order and channels outside speed, such as position and indicators.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Assertion</p>
-        <h3>Speeding up makes the other slow less</h3>
-        <p>When the first road user speeds up, the partner slows 3.3 points less often than controls.</p>
-        <p class="planning">Others meet an aggressive approach by holding their ground.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Belief update</p>
-        <h3>The expected order changes during the approach</h3>
-        <p>In 32 % of encounters the road user predicted at the start to pass first passes second; 8 % show
-          two or more reversals.</p>
-        <p class="planning">Plans are revised continuously through the approach; repeated reversals mark hesitation.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Deadlock</p>
-        <h3>A standoff ends when someone moves</h3>
-        <p>67 standoffs (0.15 %), resolved in a median 3.2 s. The first to move off went first in 49 of 59.</p>
-        <p class="planning">Starting to move works as a claim, and the other party accepts it.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Shared triggers</p>
-        <h3>Many joint moves have a common cause</h3>
-        <p>Both parties moving off within the same moment exceeds the control rate by 4.4 points (9.0 at the
-          signalised junction), about as much as a reply to a slowing.</p>
-        <p class="planning">Decisions couple through signals and third parties: each pair negotiates inside a wider scene.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Lane change</p>
-        <h3>The lane changer decides; the follower adapts</h3>
-        <p>Once the lane changer is in front, the target-lane follower decelerates 0.20 m/s² more than the follower left behind. During the sideways drift its slowing stays at the control rate (4.0 %).</p>
-        <p class="planning">Changing lanes is a commitment made by accepting a gap; the target lane responds after the cut-in.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Pressure</p>
-        <h3>Pressed from behind, the leader gives up the lane</h3>
-        <p>In the fast lane, a leader followed under 0.4 s starts moving right within the next 4 s at an odds ratio
-          of 2.6 (95 % CI 2.2–3.2) against a 1.5–3 s headway, adjusted for speed, closing speed, room in the
-          right lane and the leader's own headway. The rate rises step by step as the
-          headway shrinks. Speeding up and moving left from a middle lane stay flat (odds ratios 1.0 and 0.8).</p>
-        <p class="planning">Headway is a message too. A close follower is read as wanting the lane, and the
-          leader answers by moving over.</p>
-      </div>
-      <div class="finding">
-        <p class="tag-line">Cost</p>
-        <h3>Failed coordination costs seconds; tight cut-ins cost the queue</h3>
-        <p>Both slowing at once costs the pair about 1 s; standoffs and shared waits cost 14–18 s but occur in
-          under 1 % of encounters. In congestion, cut-ins into gaps under 1 s slow the next three followers by
-          0.3–0.5 m/s.</p>
-        <p class="planning">At these sites, throughput is lost to tight gap acceptance more than to negotiation.</p>
-      </div>
-    </div>
-
-    <div class="figure-block">
-      <img src="static/figures/bi_urban_patterns.png" loading="lazy" width="2417" height="743"
-           alt="Bar charts of motion patterns in interacting pairs and state-matched control pairs, with differences and who slows">
-      <p class="caption"><strong>Urban motion patterns.</strong> (a) Share of each pattern before the first passage,
-        interacting pairs against state-matched control pairs; (b) the difference with 95 % intervals; (c) who
-        slows, by road-user pair.</p>
-    </div>
-    <div class="figure-block">
-      <img src="static/figures/bi_urban_cues.png" loading="lazy" width="2194" height="816"
-           alt="Charts of replies to slowing and speed-up onsets by sender and receiver type">
-      <p class="caption"><strong>Replies to motion onsets.</strong> How often a slowing is answered by the partner
-        speeding up within 0.3–3 s, and the reverse, as the difference from state-matched controls, by sender and
-        receiver, beside onsets of the same type (the common-cause check).</p>
-    </div>
-    <div class="figure-block">
-      <img src="static/figures/bi_highway.png" loading="lazy" width="1834" height="776"
-           alt="Charts of follower timing and responses around highway lane changes">
-      <p class="caption"><strong>Lane changes.</strong> When the target-lane follower first slows, observed against
-        state-matched control followers, and its response relative to the original-lane follower.</p>
-    </div>
-    <div class="figure-block">
-      <img src="static/figures/tt_pressure.png" loading="lazy" width="1833" height="758"
-           alt="Dose-response chart: the closer the follower, the more often the leader moves right; odds ratios for checks and control outcomes">
-      <p class="caption"><strong>Pressure.</strong> (a) Probability that the leader starts moving right within
-        4 s, by the follower's headway, adjusted for speed, closing speed, room in the right lane, the leader's own
-        headway and recording, with 95 % intervals; highD, 380,448 leader-seconds. (b) Odds ratios for a headway
-        under 0.4 s against 1.5–3 s: the main test, three checks in the fast lane, the middle lane, and two control
-        outcomes, moving left and speeding up.</p>
-    </div>
-    <div class="figure-block">
-      <img src="static/figures/bi_bottleneck.png" loading="lazy" width="2110" height="795"
-           alt="Charts of the time cost of each pattern, spill-over to later road users, and disturbance behind cut-ins">
-      <p class="caption"><strong>Cost.</strong> (a) Extra time lost by the pair per pattern within the same
-        movement; (b) delay passed to road users arriving in the next 20 s; (c) extra speed drop behind highway
-        cut-ins, by position in the queue.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="game">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Game structures, checked after extraction</h2>
-    <p class="section-lede">The patterns above come first. Each classical game structure then makes a prediction the
-      data can check: who wins, how long a stall lasts, what a signal buys. The checks use 3,063 encounters in which
-      both passing orders were open (left turns, roundabout entries, motorway merges) and 64 urban standoffs.</p>
-    <div class="stat-row stat-four">
-      <div class="stat"><span class="stat-value">20 of 24</span><span class="stat-label">standoffs ended by the road
-        user with the longer queue behind it</span></div>
-      <div class="stat"><span class="stat-value">13.7 s</span><span class="stat-label">burnt standing by the pair, for
-        a 3.9 s gain to the one who goes first</span></div>
-      <div class="stat"><span class="stat-value">17.5 s</span><span class="stat-label">lost per standoff, matching the
-        18 s measured over the whole passage</span></div>
-      <div class="stat"><span class="stat-value">0 of 6</span><span class="stat-label">game structures that predict
-        the order better than the traffic state</span></div>
-    </div>
-
-    <h3 class="title is-5 mech-h">Each structure against the data</h3>
-    <div class="table-container">
-      <table class="table is-fullwidth msg-table game-table">
-        <thead><tr><th>Structure</th><th>Predicts</th><th>Data</th></tr></thead>
-        <tbody>
-          <tr><td>War of attrition</td><td>In a stall, the road user with the lower cost of waiting outlasts the
-            other; the pair burns about what going first is worth.</td>
-            <td><strong>Fails.</strong> The one under more pressure goes first, the pair burns 3.5 times the prize,
-              and stall length ignores the stakes (ρ = −0.06).</td></tr>
-          <tr><td>Commitment race</td><td>Whoever reaches its point of no return first takes the order.</td>
-            <td><strong>Fails.</strong> At equal arrival time the nearer, slower road user goes first, in all three
-              settings.</td></tr>
-          <tr><td>Chicken, quantal response</td><td>Both weigh delay against collision risk and play a noisy
-            equilibrium.</td>
-            <td><strong>Fits merges.</strong> A second of delay weighs 2.2, a second of overlap 1.0, both yielding
-              5.8; the merger carries the higher go bonus. Prediction gain within noise; at left turns and
-              roundabouts the weights run to their bounds.</td></tr>
-          <tr><td>Leader–follower</td><td>The earlier arrival leads; the other answers.</td>
-            <td>No prediction gain in any setting.</td></tr>
-          <tr><td>Level-k reasoning</td><td>Each reasons one or two steps about the other.</td>
-            <td>Collapses to one step at left turns and roundabouts; overfits merges.</td></tr>
-          <tr><td>Signalling</td><td>An early costly signal reveals urgency, and the sender wins.</td>
-            <td>Early deviations point to the winner in all three settings; with the state known they add no
-              prediction.</td></tr>
-          <tr><td>Traffic state</td><td>Arrival order, distance, delay at stake and priority, with no strategy.</td>
-            <td><strong>Best.</strong> At roundabouts it beats the five strategic structures; at left turns and merges,
-              arrival order and priority alone do as well.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="title is-5 mech-h">What this means</h3>
-    <div class="content mech-points">
-      <p><strong>Standoffs are courtesy deadlocks.</strong> Both wait far longer than the prize justifies, and the
-        road user with more pressure behind ends the wait by moving off.</p>
-      <p><strong>The order is legible before the game is played.</strong> Arrival, distance and priority tell who
-        goes first; the rule serves as the default and a commitment departs from it. The partner answers a commit by
-        slowing: +22 points at left turns, +16 at merges, against state-matched controls.</p>
-      <p class="mech-plan">For a planner: predict the order from arrival, distance and priority; commit clearly when
-        going first; in a standoff, expect the side with the longer queue to move, and move when that side is
-        yours.</p>
-    </div>
-
-    <div class="figure-block">
-      <img src="static/figures/gm_summary.png" loading="lazy" width="2107" height="1514"
-           alt="Four charts: stall survival curves with fitted models, pair stall time against the value of going first, who breaks a standoff, and held-out prediction gains of game structures">
-      <p class="caption"><strong>Game structures.</strong> (a) Share of stalls still unresolved after T seconds,
-        with the constant-rate war of attrition (dotted) and the war of attrition with a mix of patience types
-        (dashed). (b) Pair stall time against the extra wait of the road user who goes second. (c) Who breaks a
-        standoff, with 95 % intervals. (d) Held-out prediction of the passing order by each structure, as gain over
-        arrival order and priority, with 95 % intervals over recordings.</p>
+      <p class="caption"><strong>Where acts settle the order.</strong> (a) How the order settled; (b) encounters with
+        an act, default kept against overturned.</p>
     </div>
   </div>
 </section>
@@ -475,13 +200,10 @@
 <section class="section" id="exchanges">
   <div class="container is-max-desktop exchanges">
     <h2 class="title is-3 has-text-centered">Exchanges, frame by frame</h2>
-    <p class="section-lede">Each strip freezes one encounter at five numbered moments. Below it, each road user's
-      speed carries two kinds of marks, kept apart: right-of-way acts (claims ▲, gives ▼, hollow when below the
-      detection threshold) and motion onsets (slows, speeds up). The strip on top is the right-of-way state: open,
-      settled for one road user, or contested. On the right: the settled order, any right-of-way act, and for each
-      motion onset the reason the model assigns (no reference, explained by the place, explained by the leader, a
-      deviation without effect on the order, an effect below the threshold). Select a strip to open it at full
-      size.</p>
+    <p class="section-lede">Five moments per encounter. Arrows are motion onsets sent to the partner, solid with the
+      reply's lag when answered, dashed when not; the graph on the right collects them. Above the speed lanes, the
+      right of way; on them, right-of-way acts (▲ claims, ▼ gives, hollow below the detection threshold). Select a
+      strip to enlarge it.</p>
 
     <div class="storyboard">
       <h3 class="title is-5">Settled without a detectable act</h3>
@@ -495,7 +217,7 @@
     <div class="storyboard">
       <h3 class="title is-5">Settled by position</h3>
       <a href="static/figures/storyboard-roundabout-flips.png"><img src="static/figures/storyboard-roundabout-flips.png" loading="lazy" width="2112" height="619"
-           alt="Storyboard: a car and a truck at a roundabout both move off; the truck's start settles the order and the truck goes first"></a>
+           alt="Storyboard: a car and a truck at a roundabout both move off; the truck's front already in the car's path settles the order and the truck goes first"></a>
       <p class="caption">rounD. The car slows, then speeds up. The waiting truck edges its front into the car's
         path 4.6 s before it passes, which settles the order for the truck; it moves off 1.6 s after the car. Neither
         start changes the order; the car eases off just before the truck passes.</p>
@@ -522,18 +244,14 @@
 <section class="section" id="replays">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Replays</h2>
-    <p class="section-lede">Recorded trajectories at real speed, each cropped to one encounter. A and B are
-      outlined; tags show motion (<b>slows</b>, <b>speeds up</b>, <b>stands</b>) and, for 1.5 s, a detectable
-      right-of-way act (<b>gives RoW</b>, <b>claims RoW</b>); the diamond is the conflict point; t counts from the
-      first passage, or from the moment A crosses into the target lane. Footprints are smoothed over half a second
-      for display. The panel under each replay builds up as it plays: the right-of-way state, the right-of-way acts,
-      the motion onsets, and each road user's speed against its no-partner reference, shaded where it follows a
-      leader.</p>
+    <p class="section-lede">Recorded trajectories at real speed. Tags show motion and, for 1.5 s, a detectable
+      right-of-way act; the diamond is the conflict point; t counts from the first passage, or from A crossing into
+      the target lane. Under each replay, the right-of-way strip and the exchange graph play along.</p>
 
     <h3 class="title is-4 group-title">Slowing, and who goes</h3>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/yield-answered.webp" loading="lazy" width="640" height="765"
              alt="Replay in a school zone: a cyclist eases off, a car stops just short of the cyclist's path, and the cyclist squeezes past">
         <h4>Squeezing past a stopped car</h4>
         <p>varieD. The cyclist A eases off; the car B slows to a stop just short of the cyclist's path, and 0.8 s
@@ -542,7 +260,7 @@
           detection threshold; the car's stop has no reference to deviate from.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/signal-turn.webp" loading="lazy" width="640" height="765"
              alt="Replay at a signalised intersection: one car slows and a waiting car moves off">
         <h4>Moving off at a signal</h4>
         <p>SinD. B slows; 0.4 s later the waiting car A moves off and crosses 1.7 s ahead of B. A waits with its
@@ -554,14 +272,14 @@
     <h3 class="title is-4 group-title">Settling the order</h3>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/rule-yield.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/rule-yield.webp" loading="lazy" width="640" height="765"
              alt="Replay at a roundabout: an entering car stops for a circulating car">
         <h4>Priority by rule</h4>
         <p>rounD. The entering car B stops 5 s before the circulating car A arrives; A holds about 8 m/s, easing
           slightly in a give below the detection threshold. The rule settles the order without a detectable act.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/roundabout-flips.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/roundabout-flips.webp" loading="lazy" width="640" height="765"
              alt="Replay at a roundabout: a truck and a car both start, then the car backs off">
         <h4>Two starts, one winner</h4>
         <p>rounD. The car B speeds up first. The waiting truck A edges its front into the car's path 4.6 s
@@ -569,7 +287,7 @@
           eases off, passing 3.7 s behind.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/order-flips.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/order-flips.webp" loading="lazy" width="640" height="765"
              alt="Replay at an intersection: two cars slow for six seconds before one goes">
         <h4>Hesitation with the order settled</h4>
         <p>inD. Both slow for 6 s. A has crept into B's path and stands there, so only A-first stays feasible
@@ -577,7 +295,7 @@
           negotiate.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/standoff.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/standoff.webp" loading="lazy" width="640" height="765"
              alt="Replay in a school zone: two cars stop, then one moves off first">
         <h4>Standoff, broken by the first mover</h4>
         <p>varieD. Both cars stand near the conflict point. After 1.4 s, A moves off first and passes; B follows
@@ -588,14 +306,14 @@
     <h3 class="title is-4 group-title">Lane changes</h3>
     <div class="replay-stack">
       <div class="replay-card">
-        <img class="replay wide" src="static/media/lane-change-free.webp" loading="lazy" width="960" height="570"
+        <img class="replay wide" src="static/media/lane-change-free.webp" loading="lazy" width="960" height="605"
              alt="Replay on a motorway: a fast car moves in front of a truck">
         <h4>Gap taken</h4>
         <p>highD. A, 10 m/s faster, drifts for 2.8 s and moves in 0.95 s ahead of the truck B. Only A-first is
-          feasible from the start; the truck holds its speed, and no act or onset appears.</p>
+          feasible from the start; the truck holds its speed, with no slowing and no right-of-way act.</p>
       </div>
       <div class="replay-card">
-        <img class="replay wide" src="static/media/cut-in-wave.webp" loading="lazy" width="960" height="790"
+        <img class="replay wide" src="static/media/cut-in-wave.webp" loading="lazy" width="960" height="825"
              alt="Replay in congested expressway traffic: a car cuts in and the cars behind brake">
         <h4>A cut-in that travels back</h4>
         <p>AD4CHE. In stop-and-go traffic at 3 m/s, A enters a 0.49 s gap. B brakes; within 6 s the next three
@@ -603,7 +321,7 @@
           m/s to that drop; the rest is the wave. Every slowing comes after the order is settled.</p>
       </div>
       <div class="replay-card replay-narrow">
-        <img class="replay" src="static/media/lane-change-opening.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/lane-change-opening.webp" loading="lazy" width="640" height="765"
              alt="Replay on a motorway section: a follower slows before a car changes lanes in front of it">
         <h4>Slowing before the drift</h4>
         <p>exiD. B slows 1 s before A begins to drift, then A moves in 0.97 s ahead. B's slowing follows its own
@@ -630,14 +348,14 @@
     </div>
     <div class="columns is-multiline">
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/near-miss-ped.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/near-miss-ped.webp" loading="lazy" width="640" height="765"
              alt="Replay on a campus street: a car crosses just behind a walking pedestrian">
         <h4>0.2 s behind a pedestrian</h4>
         <p>uniD. A car at 10.7 m/s crosses the pedestrian's path 0.2 s after the pedestrian. Both hold their
           speed; the order settles for the pedestrian 2.9 s before it passes, with no right-of-way act.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/forced-stop.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/forced-stop.webp" loading="lazy" width="640" height="765"
              alt="Replay at an intersection: a pedestrian stops as a car accelerates through">
         <h4>Pedestrian halted</h4>
         <p>inD. The car slows to 2.5 m/s, then accelerates towards the crossing; 0.6 s later the pedestrian
@@ -645,7 +363,7 @@
           car claims it, both below the detection threshold.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/cyclist-squeezed.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/cyclist-squeezed.webp" loading="lazy" width="640" height="765"
              alt="Replay in mixed traffic: a car pulls out and a cyclist brakes">
         <h4>Cyclist cut off</h4>
         <p>hetroD. The car pulls out; 0.7 s later the cyclist brakes, behind the road user ahead of it. 1.4 s
@@ -653,7 +371,7 @@
           behind it.</p>
       </div>
       <div class="column is-half replay-card">
-        <img class="replay" src="static/media/hard-cut-in.webp" loading="lazy" width="640" height="730"
+        <img class="replay" src="static/media/hard-cut-in.webp" loading="lazy" width="640" height="765"
              alt="Replay on a motorway: a truck moves in front of a faster car, which brakes">
         <h4>Hard cut-in</h4>
         <p>exiD. A truck at 21 m/s moves in front of a car doing 30 m/s, leaving 0.36 s. The car brakes during the
@@ -662,7 +380,7 @@
     </div>
     <div class="replay-stack">
       <div class="replay-card">
-        <img class="replay wide" src="static/media/tailgating.webp" loading="lazy" width="960" height="570"
+        <img class="replay wide" src="static/media/tailgating.webp" loading="lazy" width="960" height="605"
              alt="Replay on a motorway: a car follows another very closely until the leader moves to the right lane">
         <h4>Tailgating, and a lane given up</h4>
         <p>highD. For 8 s at about 110 km/h, A holds about 0.2 s (5–6 m) behind B in the fast lane. B then moves
@@ -674,8 +392,6 @@
 
   <div class="container exchanges strong-boards">
     <h3 class="title is-4 group-title">The same five, frame by frame</h3>
-    <p class="section-lede">In each, the right-of-way layer separates what changed the order from what was
-      motion.</p>
     <div class="storyboard">
       <h3 class="title is-5">No exchange</h3>
       <a href="static/figures/storyboard-near-miss-ped.png"><img src="static/figures/storyboard-near-miss-ped.png" loading="lazy" width="2112" height="619"
@@ -724,80 +440,219 @@
   </div>
 </section>
 
-<section class="section hero is-light" id="answers">
+<section class="section" id="findings">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Answers</h2>
-    <p class="section-lede">The opening questions, answered from the drone data.</p>
-    <div class="content answers">
-      <h3>Do road users respond to the ego, in cluttered streets and on highways?</h3>
-      <p>Yes, through a few channels. In streets the roles split, one slowing and one keeping going, more cleanly
-        than among state-matched controls; pedestrians and cyclists answer a vehicle's slowing (+5.9 points); a
-        committed left-turner or merger makes the partner slow (+22 and +16 points). On highways the follower adapts once the lane changer is
-        in front, a close follower makes the fast-lane leader move over (odds ratio 2.6), merging lags move aside at
-        short headways, and congested merges alternate like a zipper (zipper index 0.39, on a scale from random order at 0 to full
-        alternation at 1). Claims below commitment and drift onsets draw no measurable reply.</p>
-      <h3>What more can the drone view log?</h3>
-      <p>The passing order as a state (open, settled, contested); each road user's commitment, whether it can still
-        stop comfortably; right-of-way acts (gives, claims) as deviations from a no-partner reference that change
-        the feasible order, apart from motion onsets; drift onsets; exchange sequences and their turns; how uncertain the order is over time; stall durations with the queue
-        behind; merge alternation; and the time each pattern costs. Gaze, gestures, indicators and brake lights lie
-        outside it.</p>
-      <h3>Is intent exchanged and belief updated?</h3>
-      <p>The right of way travels mostly in the state itself: arrival, position and priority settle 58–94 % of
-        orders with no act. Right-of-way acts are rare and placed where the default order is overturned (17 vs 5 %
-        at left turns, 8 vs 2 % at roundabouts, 29 vs 1 % at merges), and two or more acts occur in at most 1.4 % of
-        encounters. Beliefs still move: the expected order reverses during the approach in 32 % of encounters. An
-        observer reading only the motion state predicts the order as well as one also given the history of
-        deviations, because the deviations are part of the state.</p>
-      <h3>How does negotiation keep a bottleneck from forming?</h3>
-      <p>By settling the order early and legibly. Failures that cost real time are rare: standoffs and shared waits,
-        under 1 % of encounters, cost a pair 14–18 s, while both slowing at once costs about 1 s. Standoffs end when
-        the side with more pressure behind moves off. On highways, tight cut-ins in congestion slow the next three
-        followers, and zipper alternation keeps congested merges orderly.</p>
-      <h3>What can be modelled beyond slowing and speeding up?</h3>
-      <p>Right-of-way acts measured apart from motion, commitment (passing the point where stopping needs hard
-        braking), sideways drift and moving aside, headway
-        pressure, stopping short and creeping, turns and repairs, contests in which neither order stays feasible
-        (32 % of open motorway merges), stalls and how they break, and multi-party order such as zipper
-        alternation.</p>
-      <h3>What does game theory predict, and what holds?</h3>
-      <p>Trajectory-fitted games in the literature favour noisy, quantal-response equilibria over exact Nash, treat
-        equilibrium selection as the core problem of who goes first, and model lane changes as signalling. Here the
-        quantal-response Chicken game fits motorway merges, the war of attrition fails for standoffs, signalling
-        appears as early deviations that confirm the state, and the priority rule and arrival order select the
-        equilibrium in most encounters.</p>
-      <h3>Which vision data close the gaps?</h3>
-      <p>Data with gaze, gestures and lights: WTS (overhead, vehicle and pedestrian views, with gaze for a subset); PIE, JAAD and
-        PSI (pedestrian crossing intent and looking); LOKI with tail-light labels and ROAD-Waymo (indicators and
-        braking); and roadside sets such as TUMTraf V2X and DAIR-V2X, which pair an overhead-like view with vehicle
-        cameras.</p>
+    <h2 class="title is-3 has-text-centered">Motion patterns against controls</h2>
+    <p class="section-lede">Slowing, speeding up and moving off, of any cause, in 45,248 urban encounters and 7,537
+      highway lane changes, each against state-matched control pairs.</p>
+    <div class="finding-list">
+      <div class="finding">
+        <p class="tag-line">Complementary roles</p>
+        <h3>One slows, the other keeps going</h3>
+        <p>Both slowing at once runs 3.8 points below the control rate, and 23 points below it when road users
+          squeeze past on narrow streets.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Reply</p>
+        <h3>Pedestrians and cyclists answer a vehicle's slowing</h3>
+        <p>They speed up or set off within 3 s 5.9 points more often than controls; vehicles show no such reply
+          (+0.3).</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Assertion</p>
+        <h3>Speeding up makes the other slow less</h3>
+        <p>When the first road user speeds up, the partner slows 3.3 points less often than controls.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Belief update</p>
+        <h3>The expected order changes during the approach</h3>
+        <p>In 32 % of encounters the road user predicted at the start to pass first passes second; 8 % show two or
+          more reversals.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Deadlock</p>
+        <h3>A standoff ends when someone moves</h3>
+        <p>67 standoffs (0.15 %), resolved in a median 3.2 s. The first to move off went first in 49 of 59.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Shared triggers</p>
+        <h3>Many joint moves have a common cause</h3>
+        <p>Both moving off at once exceeds the control rate by 4.4 points (9.0 at the signalised junction), about
+          as much as a reply to a slowing.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Lane change</p>
+        <h3>The lane changer decides; the follower adapts</h3>
+        <p>Once the lane changer is in front, the target-lane follower decelerates 0.20 m/s² more than the follower
+          left behind; during the drift its slowing stays at the control rate (4.0 %).</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Pressure</p>
+        <h3>Pressed from behind, the leader gives up the lane</h3>
+        <p>A fast-lane leader followed under 0.4 s starts moving right within 4 s at an odds ratio of 2.6 (95 % CI
+          2.2–3.2) against a 1.5–3 s headway, rising step by step as the headway shrinks.</p>
+      </div>
+      <div class="finding">
+        <p class="tag-line">Cost</p>
+        <h3>Failed coordination costs seconds; tight cut-ins cost the queue</h3>
+        <p>Both slowing at once costs about 1 s; standoffs and shared waits cost 14–18 s but occur in under 1 % of
+          encounters. In congestion, cut-ins into gaps under 1 s slow the next three followers by 0.3–0.5 m/s.</p>
+      </div>
+    </div>
+
+    <div class="figure-block">
+      <img src="static/figures/bi_urban_patterns.png" loading="lazy" width="2417" height="743"
+           alt="Bar charts of motion patterns in interacting pairs and state-matched control pairs, with differences and who slows">
+      <p class="caption"><strong>Urban motion patterns.</strong> (a) Each pattern before the first passage, against
+        controls; (b) the difference, 95 % intervals; (c) who slows, by road-user pair.</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/bi_urban_cues.png" loading="lazy" width="2194" height="816"
+           alt="Charts of replies to slowing and speed-up onsets by sender and receiver type">
+      <p class="caption"><strong>Replies to motion onsets</strong> within 0.3–3 s, as the difference from controls,
+        by sender and receiver, beside onsets of the same type (the common-cause check).</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/bi_highway.png" loading="lazy" width="1834" height="776"
+           alt="Charts of follower timing and responses around highway lane changes">
+      <p class="caption"><strong>Lane changes.</strong> When the target-lane follower first slows, against control
+        followers, and its response relative to the original-lane follower.</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/tt_pressure.png" loading="lazy" width="1833" height="758"
+           alt="Dose-response chart: the closer the follower, the more often the leader moves right; odds ratios for checks and control outcomes">
+      <p class="caption"><strong>Pressure.</strong> (a) The leader moving right within 4 s, by the follower's
+        headway (highD, 380,448 leader-seconds, adjusted); (b) odds ratios for under 0.4 s against 1.5–3 s, with
+        checks and control outcomes.</p>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/bi_bottleneck.png" loading="lazy" width="2110" height="795"
+           alt="Charts of the time cost of each pattern, spill-over to later road users, and disturbance behind cut-ins">
+      <p class="caption"><strong>Cost.</strong> (a) Time lost by the pair per pattern; (b) delay passed to road users
+        arriving in the next 20 s; (c) extra speed drop behind highway cut-ins, by position in the queue.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="scope">
+<section class="section hero is-light" id="game">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Scope and method</h2>
+    <h2 class="title is-3 has-text-centered">Game structures, checked after extraction</h2>
+    <p class="section-lede">Each structure's prediction against 3,063 encounters with both orders open (left turns,
+      roundabout entries, motorway merges) and 64 urban standoffs.</p>
+    <div class="stat-row stat-four">
+      <div class="stat"><span class="stat-value">20 of 24</span><span class="stat-label">standoffs ended by the road
+        user with the longer queue behind it</span></div>
+      <div class="stat"><span class="stat-value">13.7 s</span><span class="stat-label">burnt standing by the pair, for
+        a 3.9 s gain to the one who goes first</span></div>
+      <div class="stat"><span class="stat-value">17.5 s</span><span class="stat-label">lost per standoff, matching the
+        18 s measured over the whole passage</span></div>
+      <div class="stat"><span class="stat-value">0 of 6</span><span class="stat-label">game structures that predict
+        the order better than the traffic state</span></div>
+    </div>
+    <div class="table-container">
+      <table class="table is-fullwidth msg-table game-table">
+        <thead><tr><th>Structure</th><th>Predicts</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td>War of attrition</td><td>The lower cost of waiting outlasts; the pair burns about the prize.</td>
+            <td><strong>Fails.</strong> The side under more pressure goes first, the pair burns 3.5 times the prize,
+              and stall length ignores the stakes (ρ = −0.06).</td></tr>
+          <tr><td>Commitment race</td><td>The first to its point of no return takes the order.</td>
+            <td><strong>Fails.</strong> At equal arrival the nearer, slower road user goes first.</td></tr>
+          <tr><td>Chicken, quantal response</td><td>A noisy equilibrium of delay against collision risk.</td>
+            <td><strong>Fits merges</strong> (a second of delay weighs 2.2, of overlap 1.0), with prediction gain
+              within noise; elsewhere the weights run to their bounds.</td></tr>
+          <tr><td>Leader–follower</td><td>The earlier arrival leads.</td><td>No prediction gain.</td></tr>
+          <tr><td>Level-k reasoning</td><td>One or two steps of reasoning about the other.</td>
+            <td>One step at left turns and roundabouts; overfits merges.</td></tr>
+          <tr><td>Signalling</td><td>An early costly signal wins.</td>
+            <td>Early deviations point to the winner and add nothing once the state is known.</td></tr>
+          <tr><td>Traffic state</td><td>Arrival, distance, delay at stake, priority; no strategy.</td>
+            <td><strong>Best.</strong> Beats the strategic structures at roundabouts and matches them elsewhere.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="figure-block">
+      <img src="static/figures/gm_summary.png" loading="lazy" width="2107" height="1514"
+           alt="Four charts: stall survival curves with fitted models, pair stall time against the value of going first, who breaks a standoff, and held-out prediction gains of game structures">
+      <p class="caption"><strong>Game structures.</strong> (a) Stalls unresolved after T seconds, with two
+        war-of-attrition fits; (b) pair stall time against the second road user's extra wait; (c) who breaks a
+        standoff; (d) held-out prediction gain over arrival order and priority.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="answers">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Answers</h2>
+    <div class="content answers">
+      <h3>Do road users respond to the ego, in cluttered streets and on highways?</h3>
+      <p>Yes, through a few channels: pedestrians and cyclists answer a vehicle's slowing (+5.9 points), a commitment
+        draws a give (+22 at left turns, +16 at merges), followers adapt once a lane changer is in, and a close
+        follower moves the fast-lane leader over (odds ratio 2.6). Drift onsets and claims below commitment draw no
+        reply.</p>
+      <h3>What more can the drone view log?</h3>
+      <p>The passing order as a state, commitment, right-of-way acts apart from motion, drift onsets, stalls with the
+        queue behind, merge alternation, and the time each pattern costs. Gaze, gestures and lights lie outside
+        it.</p>
+      <h3>Is intent exchanged and belief updated?</h3>
+      <p>Mostly through the state itself: arrival, position and priority settle 58–94 % of orders with no act, and
+        acts concentrate where the default is overturned. Beliefs move: the expected order reverses during the
+        approach in 32 % of encounters.</p>
+      <h3>How does negotiation keep a bottleneck from forming?</h3>
+      <p>By settling the order early and legibly. Standoffs and shared waits, under 1 % of encounters, cost a pair
+        14–18 s; both slowing at once costs about 1 s. On highways, tight cut-ins slow the next three followers, and
+        zipper alternation keeps congested merges orderly.</p>
+      <h3>What can be modelled beyond slowing and speeding up?</h3>
+      <p>Right-of-way acts, commitment, drift and moving aside, headway pressure, stopping short and creeping,
+        contests (32 % of open motorway merges), stalls and how they break, and zipper alternation.</p>
+      <h3>What does game theory predict, and what holds?</h3>
+      <p>Quantal-response Chicken fits motorway merges; the war of attrition fails for standoffs; signalling shows
+        as early deviations that confirm the state; arrival order and priority select the outcome in most
+        encounters.</p>
+      <h3>Which vision data close the gaps?</h3>
+      <p>Data with gaze, gestures and lights: WTS, PIE, JAAD, PSI, LOKI, ROAD-Waymo, and roadside sets such as
+        TUMTraf V2X and DAIR-V2X.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light" id="scope">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Data and scope</h2>
+    <div class="table-container">
+      <table class="table is-fullwidth is-narrow data-table">
+        <thead><tr><th>Dataset</th><th>Setting</th><th class="num">Recordings</th><th class="num">Analysed</th></tr></thead>
+        <tbody>
+          <tr><td>inD</td><td>German intersections</td><td class="num">33</td><td class="num">4,354 encounters</td></tr>
+          <tr><td>rounD</td><td>German roundabouts</td><td class="num">24</td><td class="num">12,692 encounters</td></tr>
+          <tr><td>uniD</td><td>Campus street with heavy foot traffic</td><td class="num">13</td><td class="num">4,106 encounters</td></tr>
+          <tr><td>hetroD</td><td>Mixed urban traffic</td><td class="num">2</td><td class="num">591 encounters</td></tr>
+          <tr><td>SinD</td><td>Signalised intersection, Tianjin</td><td class="num">23</td><td class="num">5,997 encounters</td></tr>
+          <tr><td>varieD</td><td>Flemish school zones, narrow streets</td><td class="num">21</td><td class="num">17,508 encounters</td></tr>
+          <tr><td>highD</td><td>German motorways</td><td class="num">60</td><td class="num">2,794 lane changes</td></tr>
+          <tr><td>exiD</td><td>Motorway entries and exits</td><td class="num">92</td><td class="num">3,659 lane changes</td></tr>
+          <tr><td>AD4CHE</td><td>Congested Chinese expressways</td><td class="num">66</td><td class="num">1,084 lane changes</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="content">
       <ul>
-        <li>Intent and belief are read from motion; gaze, gestures, indicators and lights lie outside the data.</li>
-        <li>Positions are the providers' smoothed tracks; act timing carries their filtering.</li>
-        <li>Paths are taken as driven, so the negotiation is over timing; sideways yielding enters through narrow-street encounters.</li>
-        <li>Effects are measured against state-matched control pairs: road users in the same role and state,
-          taken from other recordings, who never met. Signal phases lie outside the data.</li>
-        <li>The pressure result is adjusted for speed, closing speed, room in the right lane and the leader's own headway. It holds for moves that start 3–7 s later (odds ratio 1.9, 95 % CI 1.4–2.5), beyond the usual lead of an indicator, and peaks just after the follower closes in (1.7 after four seconds of pressure).</li>
-        <li>The congested tight-gap effect rests on about 300 lane changes, mostly from AD4CHE, one of several subgroups examined.</li>
-        <li>The standoff tests rest on 64 standoffs, 57 of them in the Flemish school streets; the queue behind is known for both road users in 42.</li>
-        <li>Game structures are fitted to one decision per encounter, the moment both orders are open, and scored on recordings held out of the fit.</li>
-        <li>Right-of-way acts are measured against a no-partner reference: free flow at the place, or car-following
-          when a leader is within 3 s. At standstill there is no reference, which leaves 28–36 % of urban
-          settlements unattributed; deviations below 0.7–2.5 m/s within 1 s stay inside no-conflict variability.</li>
-        <li>The right-of-way model is longitudinal: lateral offset, creeping and stop position lie outside it.</li>
-        <li>In the replays, a road user is in the shared zone while its footprint overlaps the strip its partner's
-          path sweeps, so one waiting with its front in that strip holds the order until it moves. The statistics on
-          left turns, roundabouts and merges use a fixed zone around the conflict point.</li>
-        <li>Motion-layer results (cards, replies, figures in that section) count onsets of any cause. The commitment
-          reply rests on 61 left-turn and 25 merge commits, measured with the earlier free-flow reference.</li>
+        <li>Intent and belief are read from motion; gaze, gestures, indicators and lights lie outside the data.
+          Speeds come from past positions, as a road user perceives them.</li>
+        <li>Tracks are the providers' smoothed positions, and paths are taken as driven, so the negotiation is over
+          timing.</li>
+        <li>Controls are state-matched pairs: road users in the same role and state, from other recordings, who
+          never met. Signal phases lie outside the data.</li>
+        <li>Right-of-way acts are measured against free flow at the place (R² 0.40–0.61), or car-following when a
+          leader is within 3 s (R² 0.48–0.57). A road user at rest has no reference, changes below 0.7–2.5 m/s within 1 s stay inside no-conflict
+          variability, and the model is longitudinal.</li>
+        <li>Replays place a road user in the shared zone while its footprint overlaps the strip its partner's path
+          sweeps; the statistics use a fixed zone around the conflict point.</li>
+        <li>Small samples: 61 left-turn and 25 merge commits (earlier free-flow reference), 64 standoffs (57 in
+          Flemish school streets), about 300 congested tight-gap lane changes.</li>
+        <li>The pressure result is adjusted for speed, closing speed, room in the right lane and the leader's own
+          headway, and holds for moves 3–7 s later (odds ratio 1.9, 95 % CI 1.4–2.5).</li>
+        <li>Game structures are fitted to one decision per encounter and scored on held-out recordings.</li>
       </ul>
     </div>
   </div>
